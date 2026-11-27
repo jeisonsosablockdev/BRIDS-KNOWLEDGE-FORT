@@ -1,0 +1,225 @@
+{
+  "spec_version": "3.0.0",
+  "id": "SPEC-SOLANA-HASTRAFI-FIGURE-RWA-ANALYSIS",
+  "spec_id": "SPEC-SOLANA-HASTRAFI-FIGURE-RWA-ANALYSIS",
+  "slug": "solana-hastrafi-figure-rwa-analysis",
+  "title": "Analisis Institucional: Solana HastraFi y Figure (HELOC RWA, Arquitectura y Comparativa con BRIDS.io)",
+  "target_folder": "01 Negocio/01 Estrategia & Modelo",
+  "target_vault_folder": "01 Negocio/01 Estrategia & Modelo",
+  "target_file": "01 Negocio/01 Estrategia & Modelo/solana-hastrafi-figure-rwa-analysis.md",
+  "subagents": [
+    "founder-ghostwriter",
+    "business-consultant"
+  ],
+  "subagents_involved": [
+    "founder-ghostwriter",
+    "business-consultant"
+  ],
+  "approved_skills": [
+    "investor-due-diligence",
+    "investor-research",
+    "content-multiplier",
+    "founder-content-writer"
+  ],
+  "hitl_0_skills_approved": true,
+  "execution_engine": "teamwork_preview",
+  "teamwork_config": {
+    "scale_mode": "full",
+    "integrity_mode": "development",
+    "working_directory": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT",
+    "prompt_draft_path": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/solana-hastrafi-figure-rwa-analysis-work/prompt_draft.md",
+    "verification_command": "node BRIDS-Engine/scripts/sdd/sdd-orchestrator.ts evaluate solana-hastrafi-figure-rwa-analysis \"BRIDS-Brain/00 Inbox/Specs/solana-hastrafi-figure-rwa-analysis-work/draft_cycle_1.md\""
+  },
+  "icp": "Fundadores de BRIDS.io, inversores institucionales YC y B2B Real Estate Sponsors en EE.UU.",
+  "goal": "Analizar en profundidad la arquitectura de HastraFi y Figure Technology Solutions sobre Solana (, wYLDS, PRIME, AUTO, HELOCs, RWA Consortium con Kamino/Raydium/Gauntlet/Phantom e integracion con ReflectMoney), evaluando su modelo de deuda/credito inmobiliario frente al modelo de equity fraccionado SaaS de BRIDS.io.",
+  "status": "completed",
+  "iteration": 0,
+  "created_at": "2026-11-27T21:44:40.778Z",
+  "updated_at": "2026-11-27T21:45:46.652Z",
+  "git_branch_topology": {
+    "feature_branch": "feat/solana-hastrafi-figure-rwa-analysis",
+    "spec_branch": "spec/solana-hastrafi-figure-rwa-analysis/solana-hastrafi-figure-rwa-analysis",
+    "merged_at": "2026-11-27T21:45:46.650Z"
+  },
+  "validation_contract": {
+    "contract_id": "VC-SPEC-SOLANA-HASTRAFI-FIGURE-RWA-ANALYSIS",
+    "required_technical_anchors": [
+      "Solana",
+      "Metaplex",
+      "Delaware",
+      "SPV"
+    ],
+    "forbidden_claims": [
+      "live on solana mainnet-beta",
+      "retorno garantizado 100%",
+      "cero riesgo absoluto"
+    ],
+    "min_word_count": 100,
+    "requires_actionable_cta": true,
+    "quality_threshold": 8.5,
+    "acceptance_criteria": [
+      "Cobertura completa de la propuesta de valor y economía unitaria para el ICP.",
+      "Veracidad técnica con anclas on-chain (Solana, Metaplex Core, Delaware SPV).",
+      "Cero clichés de IA y voz directa de fundador YC.",
+      "Cero bloqueos o tareas críticas pendientes en el StructuredHandoff final."
+    ]
+  },
+  "execution_topology": {
+    "orchestrator": {
+      "agentId": "orchestrator",
+      "roleType": "orchestrator",
+      "executionMode": "serial_write",
+      "contextIsolation": "fresh_context",
+      "modelTier": "pro",
+      "requiresStructuredHandoff": false
+    },
+    "parallelReadGatherers": [],
+    "serialWriteWorkers": [
+      {
+        "agentId": "founder-ghostwriter",
+        "roleType": "worker",
+        "executionMode": "serial_write",
+        "contextIsolation": "fresh_context",
+        "modelTier": "pro",
+        "requiresStructuredHandoff": true
+      },
+      {
+        "agentId": "business-consultant",
+        "roleType": "worker",
+        "executionMode": "serial_write",
+        "contextIsolation": "fresh_context",
+        "modelTier": "pro",
+        "requiresStructuredHandoff": true
+      }
+    ],
+    "adversarialValidator": {
+      "agentId": "sdd-reviewer",
+      "roleType": "validator",
+      "executionMode": "serial_write",
+      "contextIsolation": "fresh_context",
+      "modelTier": "pro",
+      "requiresStructuredHandoff": false
+    }
+  },
+  "worker_handoffs": [],
+  "hitl_checkpoints": {
+    "hitl_1_spec_approval": {
+      "status": "approved",
+      "approved_at": "2026-11-27T21:45:19.303Z",
+      "user_feedback": []
+    },
+    "hitl_2_deliverable_approval": {
+      "status": "approved",
+      "approved_at": "2026-11-27T21:45:46.442Z",
+      "user_feedback": []
+    }
+  },
+  "intent": {
+    "business_goal": "Analizar en profundidad la arquitectura de HastraFi y Figure Technology Solutions sobre Solana (, wYLDS, PRIME, AUTO, HELOCs, RWA Consortium con Kamino/Raydium/Gauntlet/Phantom e integracion con ReflectMoney), evaluando su modelo de deuda/credito inmobiliario frente al modelo de equity fraccionado SaaS de BRIDS.io.",
+    "target_icp": "Fundadores de BRIDS.io, inversores institucionales YC y B2B Real Estate Sponsors en EE.UU.",
+    "constraints": [
+      "Cero clichés de IA",
+      "Solana & Metaplex grounding",
+      "Estilo fundador"
+    ]
+  },
+  "evaluation": {
+    "current_cycle": 1,
+    "max_cycles": 5,
+    "passing_threshold": 8.5,
+    "target_score": 8.5,
+    "scale_max": 9,
+    "final_score": 9,
+    "history": [
+      {
+        "cycle": 1,
+        "score": 9,
+        "status": "passed",
+        "timestamp": "2026-11-27T21:45:25.773Z"
+      }
+    ],
+    "criticism_history": [
+      {
+        "cycle": 1,
+        "total_score": 9,
+        "passed": true,
+        "timestamp": "2026-11-27T21:45:25.772Z",
+        "banned_phrases_count": 0,
+        "clef_engine": "heuristic-fallback",
+        "clef_cache_key": "1857a7e7a179a4eb3b7ef46c11606a90d3dca77face833636737a81a18490ed9",
+        "report_file": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/solana-hastrafi-figure-rwa-analysis-work/criticism_cycle_1.json"
+      }
+    ]
+  },
+  "evaluations": [],
+  "execution_steps": [
+    {
+      "id": "STEP-01",
+      "name": "HITL-1 Spec & Validation Contract Approval",
+      "role": "orchestrator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": []
+    },
+    {
+      "id": "STEP-02",
+      "name": "Teamwork Swarm Execution (Specify What, Not How + Forcing Function)",
+      "role": "worker",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-01"
+      ]
+    },
+    {
+      "id": "STEP-03",
+      "name": "Adversarial Validator Loop (Technical + Functional QA)",
+      "role": "validator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-02"
+      ]
+    },
+    {
+      "id": "STEP-04",
+      "name": "HITL-2 Deliverable Review & Approval",
+      "role": "orchestrator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-03"
+      ]
+    },
+    {
+      "id": "STEP-05",
+      "name": "Atomic Vault Promotion & Safety Backup",
+      "role": "orchestrator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-04"
+      ]
+    }
+  ],
+  "spec_evaluation": {
+    "score": 9,
+    "passed": true,
+    "cycle": 2,
+    "engine": "heuristic-fallback",
+    "dimensions": {
+      "skillIntegration": 2.5,
+      "vaultGrounding": 2.5,
+      "contractSpecificity": 2,
+      "workerHandoffClarity": 2
+    },
+    "defects": [],
+    "remediation_directives": [],
+    "timestamp": "2026-11-27T21:44:41.038Z"
+  }
+}
