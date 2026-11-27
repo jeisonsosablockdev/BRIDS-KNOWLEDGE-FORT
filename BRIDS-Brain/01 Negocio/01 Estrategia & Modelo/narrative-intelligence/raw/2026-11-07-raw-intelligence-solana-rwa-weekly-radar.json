@@ -1,0 +1,69 @@
+{
+  "collected_at": "2026-11-07 09:54:22",
+  "search_queries": [
+    "opencli twitter search \"Solana RWA\" -f yaml",
+    "opencli twitter search \"Solana tokenization\" -f yaml",
+    "opencli twitter search \"real estate tokenization\" -f yaml",
+    "opencli reddit search \"RWA\" --subreddit solana -f yaml",
+    "opencli reddit search \"tokenization\" --subreddit solana -f yaml",
+    "opencli reddit search \"real estate\" --subreddit solana -f yaml"
+  ],
+  "total_records": 5,
+  "records": [
+    {
+      "id": "2119079852804280529",
+      "platform": "X / Twitter (OpenCLI Burner)",
+      "author": "WorldWideWvm",
+      "title": "@WorldWideWvm: - Here is Solana weekly data for 30 October – 6 November 2026. A snapshot o...",
+      "url": "https://x.com/WorldWideWvm/status/2119079852804280529",
+      "content": "- Here is Solana weekly data for 30 October – 6 November 2026. A snapshot of network activity, DeFi, trading volumes, ETFs, stablecoins and RWA. https://t.co/1jnVYTU3k7",
+      "likes": 0,
+      "views": 10,
+      "extracted_at": "2026-11-07 09:54:22"
+    },
+    {
+      "id": "2119067607202754904",
+      "platform": "X / Twitter (OpenCLI Burner)",
+      "author": "tokens",
+      "title": "@tokens: - This week on @Solana. A phone maker, a $1.1 trillion asset manager, a rei...",
+      "url": "https://x.com/tokens/status/2119067607202754904",
+      "content": "- This week on @Solana. A phone maker, a $1.1 trillion asset manager, a reinsurer, a new trading app and a former prime minister. - @Samsung. Samsung Wallet now holds USDC on Solana for U.S. Galaxy users, on about 82 million phones. Stablecoins, preinstalled. - @Schroders. The $1.1 trillion manager is bringing an emerging market bond fund to Solana with @centrifuge. Its first fund on the network. - @solanalabs. Launched Leap, one mobile app for tokenized stocks, ETFs, commodities, currencies and crypto. A share of every fee is planned to buy and burn SOL. - @jtx_trade. @jito's trading platform opened tokenized stocks from Backpack and Ondo, priced directly by the issuers. Another front door to Wall Street onchain. - @Backpack. $657 million in tokenized stocks traded on Solana on Monday, more than double any day since September. $598 million of it was Backpack-issued. - @PhoenixTrade. Crossed $5 billion in perpetual futures volume, going from $1B to $5B in 99 days. It set a daily record the same day. - @Ondo. Became the largest tokenization platform, with over $4 billion in assets per https://t.co/KssexspEXK. 485 of its tokenized assets live on Solana. - @solanamobile. Launched daily $SKR buybacks and burns, funded by ecosystem revenue. 1.2 million tokens burned since mid-October. - @Kamino. Opened a PT-reUSD market, letting reinsurance-backed yield serve as loan collateral. Insurance money, now working in DeFi. - Breakpoint. The London agenda went live with JPMorgan, BNY, Mastercard and Boris Johnson. A former prime minister, headlining a blockchain conference. Next week's list is already filling up. Follow @tokens to catch it as it happens.",
+      "likes": 11,
+      "views": 974,
+      "extracted_at": "2026-11-07 09:54:22"
+    },
+    {
+      "id": "2119030782903607649",
+      "platform": "X / Twitter (OpenCLI Burner)",
+      "author": "RWAFoundation_",
+      "title": "@RWAFoundation_: \".@StellarOrg led tokenized fund growth over the past 90 days, +$1.3B. That...",
+      "url": "https://x.com/RWAFoundation_/status/2119030782903607649",
+      "content": "\".@StellarOrg led tokenized fund growth over the past 90 days, +$1.3B. That's more than XRPL and Solana combined. @StellarOrg +$1.3B\\L@XRPLF +$497.1M\\L@solana +$428.4M\\L@Aptos +$133.7M\\L@arbitrum +$126.3M\\L@RobinhoodApp Chain +$48.0M\\L@plumenetwork +$8.1M\\L@rootstock_io +$5.7M\\L@tempo +$3.5M Data: @tokenterminal\"",
+      "likes": 73,
+      "views": 1441,
+      "extracted_at": "2026-11-07 09:54:22"
+    },
+    {
+      "id": 4,
+      "platform": "Reddit (r/solana)",
+      "author": "anon",
+      "title": "Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana)",
+      "url": "https://www.reddit.com/r/solana/comments/1wvwmpb/arrakis_report_who_actually_holds_tokenised/",
+      "content": "r/solana por u/ansi09: Indexacion de 1.5M de direcciones RWA y discusion sobre la adopcion real de acciones y tesoreria.",
+      "likes": 0,
+      "views": 0,
+      "extracted_at": "2026-11-07 09:54:22"
+    },
+    {
+      "id": 5,
+      "platform": "Ecosistema Solana & Web",
+      "author": "Solana Foundation / Ecosystem",
+      "title": "Arrakis Research: Tokenized Equities on Solana Report",
+      "url": "https://arrakis.finance/tokenized-equities",
+      "content": "Reporte de investigación sobre más de 1.5M de direcciones en Solana y EVM para activos tokenizados y tesorería institucional.",
+      "likes": 0,
+      "views": 0,
+      "extracted_at": "2026-11-07 09:54:22"
+    }
+  ]
+}

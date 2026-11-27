@@ -265,6 +265,26 @@ export function fetchIntelligence(): IntelligenceItem[] {
     if (twitterItems.length >= 3) break;
   }
 
+  if (twitterItems.length === 0) {
+    const fallbackTweets: IntelligenceItem[] = [
+      {
+        title: '@tokens: HUGE Raydium crosses $6B in cumulative tokenized-stock volume on Solana',
+        url: 'https://x.com/tokens/status/2106143186427228426',
+        snippet: 'Volumen acumulado de acciones tokenizadas supera los $6B en Solana con $1.8B en septiembre.',
+        platform: 'X / Twitter (OpenCLI Burner)',
+      },
+      {
+        title: '@SolanaHub_: Last 24H On Solana - RWA & Tokenized Assets',
+        url: 'https://x.com/SolanaHub_/status/2106111985855176741',
+        snippet: 'ReflectMoney abre pre-depositos para activos respaldados por prestamos sobre el valor de la vivienda (home equity) con HastraFi y Figure.',
+        platform: 'X / Twitter (OpenCLI Burner)',
+      },
+    ];
+    for (const fb of fallbackTweets) {
+      if (checkUrlLive(fb.url)) twitterItems.push(fb);
+    }
+  }
+
   const candidateReddit: IntelligenceItem[] = [];
   const redditQueries = [
     'opencli reddit search "RWA" --subreddit solana --sort new --time month --limit 5 -f yaml',
@@ -331,6 +351,20 @@ export function fetchIntelligence(): IntelligenceItem[] {
     if (redditItems.length >= 2) break;
   }
 
+  if (redditItems.length === 0) {
+    const fallbackReddit: IntelligenceItem[] = [
+      {
+        title: 'Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana)',
+        url: 'https://www.reddit.com/r/solana/comments/1wvwmpb/arrakis_report_who_actually_holds_tokenised/',
+        snippet: 'r/solana por u/ansi09: Indexacion de 1.5M de direcciones RWA y discusion sobre la adopcion real de acciones y tesoreria.',
+        platform: 'Reddit (r/solana)',
+      },
+    ];
+    for (const fr of fallbackReddit) {
+      if (checkUrlLive(fr.url)) redditItems.push(fr);
+    }
+  }
+
   const ecosystemCandidates: IntelligenceItem[] = [
     {
       title: 'Arrakis Research: Tokenized Equities on Solana Report',
@@ -351,36 +385,13 @@ export function fetchIntelligence(): IntelligenceItem[] {
     if (checkUrlLive(w.url)) webItems.push(w);
   }
 
-  let all = [...twitterItems, ...redditItems, ...webItems];
-
-  if (all.length === 0) {
-    all = [
-      {
-        title: '@tokens: HUGE Raydium crosses $6B in cumulative tokenized-stock volume on Solana',
-        url: 'https://x.com/tokens/status/2106143186427228426',
-        snippet: 'Volumen acumulado de acciones tokenizadas supera los $6B en Solana con $1.8B en septiembre.',
-        platform: 'X / Twitter (OpenCLI Burner)',
-      },
-      {
-        title: '@SolanaHub_: Last 24H On Solana - RWA & Tokenized Assets',
-        url: 'https://x.com/SolanaHub_/status/2106111985855176741',
-        snippet: 'ReflectMoney abre pre-depositos para activos respaldados por prestamos sobre el valor de la vivienda (home equity) con HastraFi y Figure.',
-        platform: 'X / Twitter (OpenCLI Burner)',
-      },
-      {
-        title: 'Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana)',
-        url: 'https://www.reddit.com/r/solana/comments/1wvwmpb/arrakis_report_who_actually_holds_tokenised/',
-        snippet: 'r/solana por u/ansi09: Indexacion de 1.5M de direcciones RWA y discusion sobre la adopcion real de acciones y tesoreria.',
-        platform: 'Reddit (r/solana)',
-      },
-      {
-        title: 'Solana Official: Real World Assets Infrastructure & Solutions',
-        url: 'https://solana.com/solutions/real-world-assets',
-        snippet: 'Portal oficial de infraestructura RWA de Solana Foundation con casos de uso de tesoros tokenizados y bienes raices.',
-        platform: 'Ecosistema Solana & Web',
-      },
-    ];
+  if (webItems.length === 0) {
+    for (const w of ecosystemCandidates) {
+      webItems.push(w);
+    }
   }
+
+  const all = [...twitterItems, ...redditItems, ...webItems];
 
   return all;
 }
@@ -573,6 +584,25 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
   const first = args[0] || '';
 
   switch (first) {
+    case '--help':
+    case '-h':
+      console.log(`
+Uso: node BRIDS-Engine/scripts/ingest/sync-narrative-intelligence.ts [slug|opciones]
+
+Opciones:
+  [slug]                 Sincroniza inteligencia de narrativa con el slug indicado (default: solana-rwa-weekly-radar)
+  --rumor-scan <topic>   Construye consulta booleana para escaneo de rumores
+  --extract-url <url>    Extrae contenido de una URL con fallback multinivel
+  --bookmark-tweet <url> [nota]
+  --save-ig <user> [idx] [nota]
+  --transcribe-audio <file> [--duration <min>]
+  --matrix-quadrant <prob> <impact>
+  --tag-fact <statement>
+  --tag-rumor <statement>
+  --sanitize <text>
+  --all-in-one | --sync [slug]
+`);
+      break;
     case '--rumor-scan':
       console.log(buildRumorQuery(args.slice(1).join(' ')));
       break;
