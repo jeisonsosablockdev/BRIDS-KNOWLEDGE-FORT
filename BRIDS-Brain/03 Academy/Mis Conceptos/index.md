@@ -9,4 +9,4 @@ Espacio dedicado para guardar y desarrollar **tus propios conceptos, definicione
 
 ## 📌 Índice de Conceptos Propios
 
-*(Aquí se listarán tus notas de conceptos a medida que las vayamos guardando).*
+- [[raydium-amm-overview-nov-2026|Raydium: Qué es y su Importancia Estratégica como AMM en Solana]] *(2026-11-27)* — Arquitectura AMM (AMM v4, CPMM, CLMM, LaunchLab), tracción RWA en Solana, diferencia con Jupiter y límites/relevancia para BRIDS.io.

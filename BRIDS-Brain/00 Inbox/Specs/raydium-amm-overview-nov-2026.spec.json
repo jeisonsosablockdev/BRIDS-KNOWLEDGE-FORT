@@ -1,0 +1,329 @@
+{
+  "spec_version": "3.0.0",
+  "id": "SPEC-RAYDIUM-AMM-OVERVIEW-NOV-2026",
+  "spec_id": "SPEC-RAYDIUM-AMM-OVERVIEW-NOV-2026",
+  "slug": "raydium-amm-overview-nov-2026",
+  "title": "Raydium: Qué es y su Importancia Estratégica como AMM en Solana",
+  "target_folder": "03 Academy/Mis Conceptos",
+  "target_vault_folder": "03 Academy/Mis Conceptos",
+  "target_file": "03 Academy/Mis Conceptos/raydium-amm-overview-nov-2026.md",
+  "subagents": [
+    "market-research-analyst",
+    "business-consultant"
+  ],
+  "subagents_involved": [
+    "market-research-analyst",
+    "business-consultant"
+  ],
+  "approved_skills": [
+    "market-research-extractor",
+    "market-intel-brief",
+    "colosseum-resources"
+  ],
+  "hitl_0_skills_approved": true,
+  "execution_engine": "native_squad",
+  "icp": "Fundadores de BRIDS.io e inversores técnicos interesados en infraestructura DeFi y liquidez RWA en Solana",
+  "goal": "Explicar qué es Raydium, cómo funciona su arquitectura AMM híbrida (CPMM, CLMM, libro de órdenes) y por qué es estratégica como infraestructura de liquidez DeFi y RWA en Solana y para el ecosistema BRIDS",
+  "status": "completed",
+  "iteration": 0,
+  "created_at": "2026-11-27T22:20:01.706Z",
+  "updated_at": "2026-11-28T01:14:08.802Z",
+  "git_branch_topology": {
+    "feature_branch": "feat/raydium-amm-overview-nov-2026",
+    "spec_branch": "spec/raydium-amm-overview-nov-2026/raydium-amm-overview-nov-2026",
+    "merged_at": null
+  },
+  "validation_contract": {
+    "contract_id": "VC-SPEC-RAYDIUM-AMM-OVERVIEW-NOV-2026",
+    "required_technical_anchors": [
+      "Solana",
+      "Metaplex",
+      "Delaware",
+      "SPV"
+    ],
+    "forbidden_claims": [
+      "live on solana mainnet-beta",
+      "retorno garantizado 100%",
+      "cero riesgo absoluto"
+    ],
+    "min_word_count": 100,
+    "requires_actionable_cta": true,
+    "quality_threshold": 8.5,
+    "acceptance_criteria": [
+      "Cobertura completa de la propuesta de valor y economía unitaria para el ICP.",
+      "Veracidad técnica con anclas on-chain (Solana, Metaplex Core, Delaware SPV).",
+      "Cero clichés de IA y voz directa de fundador YC.",
+      "Cero bloqueos o tareas críticas pendientes en el StructuredHandoff final."
+    ]
+  },
+  "execution_topology": {
+    "orchestrator": {
+      "agentId": "orchestrator",
+      "roleType": "orchestrator",
+      "executionMode": "serial_write",
+      "contextIsolation": "fresh_context",
+      "modelTier": "pro",
+      "requiresStructuredHandoff": false
+    },
+    "parallelReadGatherers": [
+      {
+        "agentId": "market-research-analyst",
+        "roleType": "worker",
+        "executionMode": "parallel_read",
+        "contextIsolation": "fresh_context",
+        "modelTier": "flash",
+        "requiresStructuredHandoff": true
+      }
+    ],
+    "serialWriteWorkers": [
+      {
+        "agentId": "business-consultant",
+        "roleType": "worker",
+        "executionMode": "serial_write",
+        "contextIsolation": "fresh_context",
+        "modelTier": "pro",
+        "requiresStructuredHandoff": true
+      }
+    ],
+    "adversarialValidator": {
+      "agentId": "sdd-reviewer",
+      "roleType": "validator",
+      "executionMode": "serial_write",
+      "contextIsolation": "fresh_context",
+      "modelTier": "pro",
+      "requiresStructuredHandoff": false
+    }
+  },
+  "worker_handoffs": [
+    {
+      "worker_id": "market-research-analyst",
+      "step_index": 1,
+      "completed_items": [
+        "Redacción completa de draft_cycle_1.md sobre Raydium como AMM (CPMM, CLMM, AMM v4, LaunchLab, RWA Solana, relevancia BRIDS)"
+      ],
+      "pending_items": [
+        "Auditoría adversarial sdd-reviewer y HITL-2"
+      ],
+      "decisions_made": [
+        "Uso de datos de bóveda RWA y docs oficiales de Raydium"
+      ],
+      "issues_encountered": [],
+      "timestamp": "2026-11-27T22:23:36.952Z"
+    },
+    {
+      "worker_id": "market-research-analyst",
+      "step_index": 2,
+      "completed_items": [
+        "Redacción completa y verificación de cifras/enlaces de Raydium AMM"
+      ],
+      "pending_items": [],
+      "decisions_made": [
+        "Integrado CPMM, CLMM, AMM v4, LaunchLab, RWA Solana y contraste BRIDS"
+      ],
+      "issues_encountered": [],
+      "timestamp": "2026-11-27T22:23:43.754Z"
+    },
+    {
+      "worker_id": "business-consultant",
+      "step_index": 3,
+      "completed_items": [
+        "Validación estratégica Dual-Entity, Metaplex Core, Squads v4 y hoja de ruta ATS Fase 3"
+      ],
+      "pending_items": [],
+      "decisions_made": [
+        "Confirmada frontera regulatoria Reg D / Reg S vs AMM permissionless"
+      ],
+      "issues_encountered": [],
+      "timestamp": "2026-11-27T22:23:43.961Z"
+    }
+  ],
+  "hitl_checkpoints": {
+    "hitl_1_spec_approval": {
+      "status": "approved",
+      "approved_at": "2026-11-27T22:21:01.527Z",
+      "user_feedback": []
+    },
+    "hitl_2_deliverable_approval": {
+      "status": "approved",
+      "approved_at": "2026-11-28T01:14:08.802Z",
+      "user_feedback": [
+        {
+          "timestamp": "2026-11-27T22:40:16.851Z",
+          "feedback": "Simplificar la sección de relevancia y límites estratégicos con BRIDS.io para explicarla de forma clara y sencilla sin exceso de jerga."
+        }
+      ]
+    }
+  },
+  "intent": {
+    "business_goal": "Explicar qué es Raydium, cómo funciona su arquitectura AMM híbrida (CPMM, CLMM, libro de órdenes) y por qué es estratégica como infraestructura de liquidez DeFi y RWA en Solana y para el ecosistema BRIDS",
+    "target_icp": "Fundadores de BRIDS.io e inversores técnicos interesados en infraestructura DeFi y liquidez RWA en Solana",
+    "constraints": [
+      "Cero clichés de IA",
+      "Solana & Metaplex grounding",
+      "Estilo fundador"
+    ]
+  },
+  "evaluation": {
+    "current_cycle": 5,
+    "max_cycles": 5,
+    "passing_threshold": 8.5,
+    "target_score": 8.5,
+    "scale_max": 9,
+    "final_score": 9,
+    "history": [
+      {
+        "cycle": 1,
+        "score": 8.4,
+        "status": "rejected",
+        "timestamp": "2026-11-27T22:23:37.162Z"
+      },
+      {
+        "cycle": 2,
+        "score": 9,
+        "status": "passed",
+        "timestamp": "2026-11-27T22:23:44.186Z"
+      },
+      {
+        "cycle": 3,
+        "score": 9,
+        "status": "passed",
+        "timestamp": "2026-11-27T22:40:16.872Z"
+      },
+      {
+        "cycle": 4,
+        "score": 9,
+        "status": "passed",
+        "timestamp": "2026-11-27T22:40:41.713Z"
+      },
+      {
+        "cycle": 5,
+        "score": 9,
+        "status": "passed",
+        "timestamp": "2026-11-28T01:14:08.643Z"
+      }
+    ],
+    "criticism_history": [
+      {
+        "cycle": 1,
+        "total_score": 8.4,
+        "passed": false,
+        "timestamp": "2026-11-27T22:23:37.161Z",
+        "banned_phrases_count": 0,
+        "clef_engine": "heuristic-fallback",
+        "clef_cache_key": "21dc0e8cbecef3561c67edf3be706293e05fcd89154837aef873f30c25d3d05f",
+        "report_file": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/raydium-amm-overview-nov-2026-work/criticism_cycle_1.json"
+      },
+      {
+        "cycle": 2,
+        "total_score": 9,
+        "passed": true,
+        "timestamp": "2026-11-27T22:23:44.185Z",
+        "banned_phrases_count": 0,
+        "clef_engine": "heuristic-fallback",
+        "clef_cache_key": "21dc0e8cbecef3561c67edf3be706293e05fcd89154837aef873f30c25d3d05f",
+        "report_file": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/raydium-amm-overview-nov-2026-work/criticism_cycle_2.json"
+      },
+      {
+        "cycle": 3,
+        "total_score": 9,
+        "passed": true,
+        "timestamp": "2026-11-27T22:40:16.872Z",
+        "banned_phrases_count": 0,
+        "clef_engine": "heuristic-fallback",
+        "clef_cache_key": "f9f45bdc06e2170687ae74d93d109b2ccb691ebe7017b883444a8377f44ac1e0",
+        "report_file": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/raydium-amm-overview-nov-2026-work/criticism_cycle_3.json"
+      },
+      {
+        "cycle": 4,
+        "total_score": 9,
+        "passed": true,
+        "timestamp": "2026-11-27T22:40:41.713Z",
+        "banned_phrases_count": 0,
+        "clef_engine": "heuristic-fallback",
+        "clef_cache_key": "eb78700ebfff73e8fd084e784df4e9b8e7d4c201c5339c03a081875c2ecff861",
+        "report_file": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/raydium-amm-overview-nov-2026-work/criticism_cycle_4.json"
+      },
+      {
+        "cycle": 5,
+        "total_score": 9,
+        "passed": true,
+        "timestamp": "2026-11-28T01:14:08.643Z",
+        "banned_phrases_count": 0,
+        "clef_engine": "heuristic-fallback",
+        "clef_cache_key": "76a3c64dab190d39157f3cc80299c52dc6f678e9ce9354c354b4bc8fb7c27040",
+        "report_file": "/Users/jaymusicmachine/Library/CloudStorage/GoogleDrive-goodacrematas498@gmail.com/My Drive/01 Primal Code Lab/BRIDS/Business/BRIDS KNOWLEDGE FORT/BRIDS-Brain/00 Inbox/Specs/raydium-amm-overview-nov-2026-work/criticism_cycle_5.json"
+      }
+    ]
+  },
+  "evaluations": [],
+  "execution_steps": [
+    {
+      "id": "STEP-01",
+      "name": "HITL-1 Spec & Validation Contract Approval",
+      "role": "orchestrator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": []
+    },
+    {
+      "id": "STEP-02",
+      "name": "Fresh-Context Serial Worker Implementation & Structured Handoffs",
+      "role": "worker",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-01"
+      ]
+    },
+    {
+      "id": "STEP-03",
+      "name": "Adversarial Validator Loop (Technical + Functional QA)",
+      "role": "validator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-02"
+      ]
+    },
+    {
+      "id": "STEP-04",
+      "name": "HITL-2 Deliverable Review & Approval",
+      "role": "orchestrator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-03"
+      ]
+    },
+    {
+      "id": "STEP-05",
+      "name": "Atomic Vault Promotion & Safety Backup",
+      "role": "orchestrator",
+      "execution_mode": "serial_write",
+      "model_tier": "pro",
+      "status": "completed",
+      "depends_on": [
+        "STEP-04"
+      ]
+    }
+  ],
+  "spec_evaluation": {
+    "score": 9,
+    "passed": true,
+    "cycle": 3,
+    "engine": "heuristic-fallback",
+    "dimensions": {
+      "skillIntegration": 2.5,
+      "vaultGrounding": 2.5,
+      "contractSpecificity": 2,
+      "workerHandoffClarity": 2
+    },
+    "defects": [],
+    "remediation_directives": [],
+    "timestamp": "2026-11-27T22:20:30.236Z"
+  }
+}
