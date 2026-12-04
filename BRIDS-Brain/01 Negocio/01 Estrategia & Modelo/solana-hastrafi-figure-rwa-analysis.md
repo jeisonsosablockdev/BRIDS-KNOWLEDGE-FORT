@@ -11,7 +11,7 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-11-27T21:45:19.303Z"
 hitl_2_approved_at: "2026-11-27"
 status: approved
-version: "1.0"
+version: "1.1"
 created_at: 2026-11-27
 updated_at: 2026-11-27
 tags:
@@ -35,7 +35,30 @@ tags:
 
 ---
 
-## 1. Actores Clave y Estructura del Ecosistema
+## 1. ¿Qué es un HELOC? (Explicación para No Expertos)
+
+Un **HELOC** (*Home Equity Line of Credit*, o **Línea de Crédito sobre el Valor de la Vivienda**) es esencialmente **un crédito rotativo con garantía hipotecaria**, respaldado específicamente por la parte de la casa que el propietario ya ha pagado (*home equity*).
+
+### Analogía y Ejemplo Práctico:
+Imagina un propietario con una vivienda que hoy tiene un valor de mercado de **$300,000 USD**, pero aún debe **$100,000 USD** de su hipoteca original al banco:
+* **Patrimonio acumulado (*Equity*):** La diferencia (**$200,000 USD**) ya le pertenece legítimamente al propietario.
+* **El HELOC:** En lugar de vender la propiedad para acceder a esa liquidez, una entidad financiera (como Figure) le aprueba una **línea de crédito rotativa** (por ejemplo, de **$50,000 USD**) usando como colateral esa porción ya pagada de la vivienda.
+
+### Dinámica de Funcionamiento:
+1. **Cupo disponible (no desembolso total ciego):** A diferencia de un préstamo cerrado tradicional donde se entrega todo el capital y se cobran intereses sobre el total desde el día 1, en un HELOC el usuario tiene un cupo disponible.
+2. **Pago exclusivo por lo utilizado:** Si el cupo aprobado es de $50,000 USD pero solo retira $10,000 USD (ej. para remodelación o liquidez), **únicamente paga intereses sobre los $10,000 USD efectivamente utilizados**.
+3. **Reutilizable y rotativo:** A medida que el prestatario amortiza el saldo dispuesto, el cupo vuelve a liberarse para futuros retiros (idéntico a una tarjeta de crédito, pero con tasas de interés sustancialmente más bajas al estar respaldado por un inmueble).
+4. **Las dos fases del ciclo de vida:**
+   * **Período de retiro (*Draw Period*, ej. 5–10 años):** Funciona al 100% como cupo rotativo (se dispone de fondos y se pagan principalmente intereses sobre lo utilizado).
+   * **Período de repago (*Repayment Period*, ej. 10–20 años):** El cupo se congela para nuevos retiros y el saldo pendiente se amortiza en cuotas fijas de capital + intereses hasta su liquidación total.
+5. **Riesgo crítico:** Al ser una garantía hipotecaria real (*lien* sobre la propiedad), el impago reiterado faculta al prestamista para ejecutar la garantía sobre la vivienda.
+
+### Su Conexión con Figure, HastraFi y Solana:
+Empresas fintech como **Figure** originan estos préstamos en el mercado estadounidense a través de procesos 100% digitales. Luego, empaquetan los flujos de intereses que pagan mensualmente los propietarios de esas viviendas en instrumentos tokenizados (`$YLDS` / `PRIME`), permitiendo que inversores y protocolos en Solana obtengan rendimientos reales (~8% anual) respaldados por estas carteras de crédito hipotecario.
+
+---
+
+## 2. Actores Clave y Estructura del Ecosistema
 
 1. **Figure Technology Solutions (Originador Institucional):**
    * Marketplace de capital nativo en blockchain y prestamista no bancario cofundado por Mike Cagney, especializado en originación de préstamos sobre el valor de la vivienda (**HELOCs**) y crédito al consumo.
@@ -49,7 +72,7 @@ tags:
 
 ---
 
-## 2. Arquitectura de Tokens y Flujo Técnico (Pipeline HELOC → Solana)
+## 3. Arquitectura de Tokens y Flujo Técnico (Pipeline HELOC → Solana)
 
 El sistema opera mediante una arquitectura multicapa que separa la originación regulada del colateral de su liquidez en DeFi:
 
@@ -69,7 +92,7 @@ flowchart LR
 
 ---
 
-## 3. Evaluación Estratégica y de Riesgos (Due Diligence)
+## 4. Evaluación Estratégica y de Riesgos (Due Diligence)
 
 ### Fortalezas del Modelo HastraFi / Figure
 * **Cumplimiento Regulatorio en Origen (`$YLDS`):** Al utilizar un vehículo registrado ante la SEC como base del rendimiento, mitigan el riesgo de emisión no registrada en la capa de deuda.
@@ -83,7 +106,7 @@ flowchart LR
 
 ---
 
-## 4. Comparativa Directa: HastraFi / Figure vs. BRIDS.io
+## 5. Comparativa Directa: HastraFi / Figure vs. BRIDS.io
 
 | Dimensión | HastraFi / Figure (Solana) | BRIDS.io (Solana) |
 | :--- | :--- | :--- |
@@ -97,7 +120,7 @@ flowchart LR
 
 ---
 
-## 5. Implicaciones y Oportunidades para BRIDS.io
+## 6. Implicaciones y Oportunidades para BRIDS.io
 
 1. **Posicionamiento Complementario ("Equity vs. Deuda"):**
    * HastraFi/Figure validan que **existe apetito masivo en Solana por activos respaldados por bienes raíces en EE.UU.** y que el ecosistema DeFi (Phantom, Raydium, Kamino, ReflectMoney) ya está educado en flujos RWA.
@@ -109,13 +132,15 @@ flowchart LR
 
 ---
 
-## 6. Fuentes y Trazabilidad
+## 7. Fuentes y Trazabilidad
 * **Corpus Interno BRIDS (`narrative-intelligence/`):** Captura de `@SolanaHub_` sobre ReflectMoney, HastraFi y Figure ([https://x.com/SolanaHub_/status/2106111985855176741](https://x.com/SolanaHub_/status/2106111985855176741)) y contexto maestro `product-marketing-context.md` (v1.4.0).
 * **Fuentes Públicas Verificadas:** Figure Technology Solutions ([figure.com](https://www.figure.com)), Hastra Protocol ([hastra.io](https://hastra.io)), CoinGecko / KuCoin / RootData / SolanaFloor / RWA.xyz (reportes sobre `$YLDS`, `wYLDS`, `PRIME`, HELOCs y RWA Consortium en Solana) y documentación pública de Reflect Money (Solana Radar Hackathon, `USDC+`).
 
+---
 
 ## 🔄 Historial de Revisiones SDD (Changelog)
-- **v1.0 (2026-11-27):** Aprobado por el usuario e integrado en el vault tras 1 ciclos de optimización con nota de 9/9.0.
+- **v1.1 (2026-11-27):** Incorporar sección pedagógica sobre definición y funcionamiento de un HELOC para no expertos.
+- **v1.0 (2026-11-27):** Aprobado por el usuario e integrado en el vault tras 1 ciclo de optimización con nota de 9/9.0.
 
 ## 🔗 Trazabilidad
 - Artefacto de Especificación: [[00 Inbox/Specs/solana-hastrafi-figure-rwa-analysis.spec.md]]
