@@ -1,7 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { scanCliches } from '../../evaluators/anti-cliche-filter.ts';
-import { evaluateDeliverable, auditDeliverableText, SDD_THRESHOLD } from '../../evaluators/sdd-4d-rubric.ts';
+import {
+  evaluateDeliverable,
+  auditDeliverableText,
+  auditSpecDocument,
+  evaluateLegalFinancialInvariants,
+  SDD_THRESHOLD
+} from '../../evaluators/sdd-4d-rubric.ts';
 
 describe('Evaluator Engine & Anti-Cliché Filters (@spec SPEC-ARCH-002)', () => {
 
@@ -76,6 +82,71 @@ describe('Evaluator Engine & Anti-Cliché Filters (@spec SPEC-ARCH-002)', () => 
     assert.strictEqual(firstEval.clef_decision.cache_key, secondEval.clef_decision.cache_key, 'SHA-256 key must be identical');
     assert.deepEqual(firstEval.clef_decision.probabilities, secondEval.clef_decision.probabilities, 'Clef probabilities must be 100% idempotent');
     assert.strictEqual(firstEval.total_score, secondEval.total_score, 'Total 4D score must be 100% idempotent');
+  });
+
+  it('@spec REQ-001-FALLBACK should block heuristic-fallback from auto-passing >= 8.5 and flag manual/LLM review', () => {
+    const prevDisable = process.env.CLEF_DISABLE_NETWORK;
+    process.env.CLEF_DISABLE_NETWORK = '1';
+    try {
+      const cleanDraft =
+        'BRIDS estructura cada proyecto inmobiliario mediante una SPV LLC en Delaware independiente de BRIDS Inc. ' +
+        'Los activos se emiten sobre Solana usando Metaplex Core con plugins de Freeze y Recovery vinculados a Stripe Identity ' +
+        'para Real Estate Sponsors que requieren costos fijos y trazabilidad institucional. Agenda una demo técnica en sponsors@brids.io.';
+      const spec = { intent: { target_icp: 'Real Estate Sponsors' } };
+
+      const report = auditDeliverableText(cleanDraft, spec);
+
+      assert.strictEqual(report.clef_decision.engine, 'heuristic-fallback');
+      assert.strictEqual(report.clef_decision.needs_llm_or_manual_review, true);
+      assert.strictEqual(report.needs_llm_or_manual_review, true);
+      assert.ok(report.total_score <= 8.4, `Expected fallback score <= 8.4, got ${report.total_score}`);
+      assert.strictEqual(report.passed, false, 'heuristic-fallback must never auto-pass >= 8.5');
+    } finally {
+      if (prevDisable === undefined) {
+        delete process.env.CLEF_DISABLE_NETWORK;
+      } else {
+        process.env.CLEF_DISABLE_NETWORK = prevDisable;
+      }
+    }
+  });
+
+  it('@spec REQ-001-INVARIANTS should fail deliverables and specs on legal/financial invariant violations', () => {
+    const pctFeeAndNonBd =
+      'BRIDS.io opera como software Non-Broker-Dealer bajo Exchange Act §15(a)(1), cobrando 1.5% success fee sobre el capital levantado en Solana. Agenda una demo.';
+    const finraNoBd =
+      'Pagaremos comisiones a promotores externos en LatAm usando la exención Foreign Finders de FINRA Rule 2040(c) desde nuestra Delaware C-Corp tecnológica. Agenda una demo.';
+    const phase1Liquidity247 =
+      'En Fase 1 bajo Reg D 506(c) y Reg S con lock-up estatutario, los inversores disfrutan de liquidez secundaria P2P 24/7 en Solana desde el día uno. Agenda una demo.';
+
+    const d1 = evaluateLegalFinancialInvariants(pctFeeAndNonBd);
+    const d2 = evaluateLegalFinancialInvariants(finraNoBd);
+    const d3 = evaluateLegalFinancialInvariants(phase1Liquidity247);
+
+    assert.ok(d1.some((d) => d.includes('critical_defect')), 'Must flag % fee + Non-Broker-Dealer claim');
+    assert.ok(d2.some((d) => d.includes('critical_defect')), 'Must flag FINRA Rule 2040(c) without active FINRA BD');
+    assert.ok(d3.some((d) => d.includes('critical_defect')), 'Must flag Phase 1 24/7 P2P liquidity under Reg D/S');
+
+    for (const badText of [pctFeeAndNonBd, finraNoBd, phase1Liquidity247]) {
+      const report = auditDeliverableText(badText, { intent: { target_icp: 'Real Estate Sponsors' } });
+      assert.strictEqual(report.passed, false, 'Invariant violation must fail deliverable');
+      assert.ok(report.total_score <= 6.0, `Invariant violation must cap score <= 6.0, got ${report.total_score}`);
+      assert.ok((report.critical_defects?.length ?? 0) > 0, 'Report must include critical_defects');
+
+      const specReport = auditSpecDocument(
+        `## Desglose Estructural (Outline)\n- copywriting\n- Solana & Delaware SPV\n\n${badText}`,
+        {
+          execution_engine: 'native_squad',
+          subagents: ['business-consultant'],
+          approved_skills: ['copywriting'],
+          validation_contract: {
+            acceptance_criteria: ['c1', 'c2', 'c3'],
+            required_technical_anchors: ['Solana', 'Delaware SPV'],
+          },
+        }
+      );
+      assert.strictEqual(specReport.passed, false, 'Invariant violation must fail spec audit');
+      assert.ok(specReport.defects.some((d) => d.includes('critical_defect')));
+    }
   });
 
 });

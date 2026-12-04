@@ -33,6 +33,7 @@ export interface ClefDecisionVerdict {
   model: string;
   cacheKey: string;
   cached: boolean;
+  needs_llm_or_manual_review: boolean;
   probabilities: ClefProbabilities;
 }
 
@@ -165,13 +166,13 @@ export function evaluateWithClefSync(
 
   const memHit = memoryCache.get(cacheKey);
   if (memHit) {
-    return { engine: 'clef-flash', model, cacheKey, cached: true, probabilities: memHit };
+    return { engine: 'clef-flash', model, cacheKey, cached: true, needs_llm_or_manual_review: false, probabilities: memHit };
   }
 
   const diskCache = loadDiskCache();
   if (diskCache[cacheKey]) {
     memoryCache.set(cacheKey, diskCache[cacheKey]);
-    return { engine: 'clef-flash', model, cacheKey, cached: true, probabilities: diskCache[cacheKey] };
+    return { engine: 'clef-flash', model, cacheKey, cached: true, needs_llm_or_manual_review: false, probabilities: diskCache[cacheKey] };
   }
 
   if (process.env.CLEF_DISABLE_NETWORK === '1' || ollamaUnreachableInProcess) {
@@ -202,7 +203,7 @@ export function evaluateWithClefSync(
     if (probabilities) {
       memoryCache.set(cacheKey, probabilities);
       saveToDiskCache(cacheKey, probabilities);
-      return { engine: 'clef-flash', model, cacheKey, cached: false, probabilities };
+      return { engine: 'clef-flash', model, cacheKey, cached: false, needs_llm_or_manual_review: false, probabilities };
     }
     ollamaUnreachableInProcess = true;
   } catch {
@@ -229,12 +230,13 @@ function createFallbackVerdict(
     model,
     cacheKey,
     cached: false,
+    needs_llm_or_manual_review: true,
     probabilities: {
-      goalIcp: words >= 80 && hasCta ? 0.85 : 0.45,
-      technicalVeracity: hasTech ? 0.85 : 0.35,
-      founderVoice: hasCliches ? 0.3 : 0.8,
-      syntheticCliche: hasCliches ? 0.85 : 0.05,
-      ...(hasCriteria ? { contractCompliance: hasTech && !hasCliches ? 0.85 : 0.4 } : {}),
+      goalIcp: words >= 80 && hasCta ? 0.49 : 0.35,
+      technicalVeracity: hasTech ? 0.49 : 0.30,
+      founderVoice: hasCliches ? 0.25 : 0.34,
+      syntheticCliche: hasCliches ? 0.85 : 0.45,
+      ...(hasCriteria ? { contractCompliance: hasTech && !hasCliches ? 0.49 : 0.30 } : {}),
     },
   };
 }
