@@ -10,6 +10,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureDir } from '../../core/vault-gateway.ts';
@@ -396,7 +397,41 @@ export function fetchIntelligence(): IntelligenceItem[] {
   return all;
 }
 
+export function computeSourcesHash(urls: string[]): string {
+  const normalized = Array.from(
+    new Set(urls.map((u) => u.trim().toLowerCase()).filter(Boolean))
+  ).sort();
+  return crypto.createHash('sha256').update(normalized.join('\n')).digest('hex');
+}
+
+export function extractRadarSourcesHash(markdownContent: string): string | null {
+  const fmMatch = markdownContent.match(/^sources_hash:\s*["']?([a-f0-9]{64})["']?/m);
+  if (fmMatch && fmMatch[1]) {
+    return fmMatch[1];
+  }
+  const provenanceIdx = markdownContent.indexOf('## 5.');
+  const section = provenanceIdx >= 0 ? markdownContent.slice(provenanceIdx) : markdownContent;
+  const urls = Array.from(section.matchAll(/https:\/\/[^\s)\]>]+/g)).map((m) => m[0]);
+  return urls.length > 0 ? computeSourcesHash(urls) : null;
+}
+
+export function findLatestRadarFile(
+  destDir: string,
+  slugSuffix: string,
+  excludeFilename?: string
+): string | null {
+  if (!fs.existsSync(destDir)) return null;
+  const suffix = `-narrative-radar-${slugSuffix}.md`;
+  const candidates = fs
+    .readdirSync(destDir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}/.test(f) && f.endsWith(suffix) && f !== excludeFilename)
+    .sort()
+    .reverse();
+  return candidates.length > 0 ? path.join(destDir, candidates[0]!) : null;
+}
+
 export function buildBriefMarkdown(items: IntelligenceItem[], today: string, timestamp: string, rawFilename: string): string {
+  const sourcesHash = computeSourcesHash(items.map((i) => i.url));
   const tableRows = items
     .map((s, idx) => {
       const num = idx + 1;
@@ -423,6 +458,7 @@ created: "${today}"
 updated: "${today}"
 author: "narrative-intelligence-analyst"
 reviewer: "founder-ghostwriter"
+sources_hash: "${sourcesHash}"
 domain: "01 Negocio"
 subdomain: "01 Estrategia & Modelo"
 tags:
@@ -520,19 +556,45 @@ ${tableRows}
 `;
 }
 
-export function syncNarrativeIntelligence(slugSuffix: string = 'solana-rwa-weekly-radar'): string {
+export interface SyncNarrativeOptions {
+  force?: boolean;
+  destDir?: string;
+  items?: IntelligenceItem[];
+  todayOverride?: string;
+}
+
+export function syncNarrativeIntelligence(
+  slugSuffix: string = 'solana-rwa-weekly-radar',
+  options: SyncNarrativeOptions = {}
+): string {
   const d = new Date();
-  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today =
+    options.todayOverride ||
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const timestamp = `${today} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+  const destDir = options.destDir || DEST_DIR;
+  const rawDir = path.join(destDir, 'raw');
+  const indexFile = path.join(destDir, 'index.md');
   const noteFilename = `${today}-narrative-radar-${slugSuffix}.md`;
-  const notePath = path.join(DEST_DIR, noteFilename);
+  const notePath = path.join(destDir, noteFilename);
   const rawFilename = `${today}-raw-intelligence-${slugSuffix}.json`;
-  const rawPath = path.join(RAW_DIR, rawFilename);
+  const rawPath = path.join(rawDir, rawFilename);
 
-  ensureDir(DEST_DIR);
-  ensureDir(RAW_DIR);
+  ensureDir(destDir);
+  ensureDir(rawDir);
 
-  const items = fetchIntelligence();
+  const items = options.items || fetchIntelligence();
+  const currentHash = computeSourcesHash(items.map((i) => i.url));
+  const latestRadar = findLatestRadarFile(destDir, slugSuffix, noteFilename);
+  if (!options.force && latestRadar && fs.existsSync(latestRadar)) {
+    const latestHash = extractRadarSourcesHash(fs.readFileSync(latestRadar, 'utf8'));
+    if (latestHash && latestHash === currentHash) {
+      console.log(
+        `⏭️ Deduplicado: las ${items.length} fuentes extraídas coinciden con ${path.basename(latestRadar)} (sha256:${currentHash.slice(0, 12)}). No se escribe archivo duplicado.`
+      );
+      return latestRadar;
+    }
+  }
   const rawPayload = {
     collected_at: timestamp,
     search_queries: [
@@ -565,14 +627,14 @@ export function syncNarrativeIntelligence(slugSuffix: string = 'solana-rwa-weekl
   const briefContent = buildBriefMarkdown(items, today, timestamp, rawFilename);
   fs.writeFileSync(notePath, briefContent, 'utf8');
 
-  if (fs.existsSync(INDEX_FILE)) {
+  if (fs.existsSync(indexFile)) {
     const linkLine = `- [[01 Negocio/01 Estrategia & Modelo/narrative-intelligence/${noteFilename}|Narrative Radar (${today}): ${slugSuffix}]]`;
-    const idxContent = fs.readFileSync(INDEX_FILE, 'utf8');
+    const idxContent = fs.readFileSync(indexFile, 'utf8');
     if (!idxContent.includes(noteFilename)) {
       const updated = idxContent.includes('## 🧩 Informes y Briefs de Narrativa')
         ? idxContent.replace('## 🧩 Informes y Briefs de Narrativa', `## 🧩 Informes y Briefs de Narrativa\n\n${linkLine}`)
         : `${idxContent}\n${linkLine}\n`;
-      fs.writeFileSync(INDEX_FILE, updated, 'utf8');
+      fs.writeFileSync(indexFile, updated, 'utf8');
     }
   }
 
