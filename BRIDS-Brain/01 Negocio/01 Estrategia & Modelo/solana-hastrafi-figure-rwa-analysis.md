@@ -11,9 +11,9 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-11-27T21:45:19.303Z"
 hitl_2_approved_at: "2026-11-27"
 status: approved
-version: "1.1"
+version: "1.2"
 created_at: 2026-11-27
-updated_at: 2026-11-27
+updated_at: 2026-12-05
 tags:
   - brids
   - sdd-approved
@@ -35,26 +35,9 @@ tags:
 
 ---
 
-## 1. ¿Qué es un HELOC? (Explicación para No Expertos)
+## 1. Definición Rápida: ¿Qué es un HELOC?
 
-Un **HELOC** (*Home Equity Line of Credit*, o **Línea de Crédito sobre el Valor de la Vivienda**) es esencialmente **un crédito rotativo con garantía hipotecaria**, respaldado específicamente por la parte de la casa que el propietario ya ha pagado (*home equity*).
-
-### Analogía y Ejemplo Práctico:
-Imagina un propietario con una vivienda que hoy tiene un valor de mercado de **$300,000 USD**, pero aún debe **$100,000 USD** de su hipoteca original al banco:
-* **Patrimonio acumulado (*Equity*):** La diferencia (**$200,000 USD**) ya le pertenece legítimamente al propietario.
-* **El HELOC:** En lugar de vender la propiedad para acceder a esa liquidez, una entidad financiera (como Figure) le aprueba una **línea de crédito rotativa** (por ejemplo, de **$50,000 USD**) usando como colateral esa porción ya pagada de la vivienda.
-
-### Dinámica de Funcionamiento:
-1. **Cupo disponible (no desembolso total ciego):** A diferencia de un préstamo cerrado tradicional donde se entrega todo el capital y se cobran intereses sobre el total desde el día 1, en un HELOC el usuario tiene un cupo disponible.
-2. **Pago exclusivo por lo utilizado:** Si el cupo aprobado es de $50,000 USD pero solo retira $10,000 USD (ej. para remodelación o liquidez), **únicamente paga intereses sobre los $10,000 USD efectivamente utilizados**.
-3. **Reutilizable y rotativo:** A medida que el prestatario amortiza el saldo dispuesto, el cupo vuelve a liberarse para futuros retiros (idéntico a una tarjeta de crédito, pero con tasas de interés sustancialmente más bajas al estar respaldado por un inmueble).
-4. **Las dos fases del ciclo de vida:**
-   * **Período de retiro (*Draw Period*, ej. 5–10 años):** Funciona al 100% como cupo rotativo (se dispone de fondos y se pagan principalmente intereses sobre lo utilizado).
-   * **Período de repago (*Repayment Period*, ej. 10–20 años):** El cupo se congela para nuevos retiros y el saldo pendiente se amortiza en cuotas fijas de capital + intereses hasta su liquidación total.
-5. **Riesgo crítico:** Al ser una garantía hipotecaria real (*lien* sobre la propiedad), el impago reiterado faculta al prestamista para ejecutar la garantía sobre la vivienda.
-
-### Su Conexión con Figure, HastraFi y Solana:
-Empresas fintech como **Figure** originan estos préstamos en el mercado estadounidense a través de procesos 100% digitales. Luego, empaquetan los flujos de intereses que pagan mensualmente los propietarios de esas viviendas en instrumentos tokenizados (`$YLDS` / `PRIME`), permitiendo que inversores y protocolos en Solana obtengan rendimientos reales (~8% anual) respaldados por estas carteras de crédito hipotecario.
+Un **HELOC** (*Home Equity Line of Credit*) es una línea de crédito rotativa con garantía hipotecaria sobre el patrimonio ya pagado (*equity*) de una vivienda en EE.UU. El propietario solo paga intereses sobre el monto dispuesto durante el período de retiro y amortiza el saldo posteriormente. En este ecosistema, **Figure** origina estos préstamos digitalmente y empaqueta sus flujos de intereses en deuda tokenizada (`$YLDS` / `PRIME`, ~8% anual) distribuida en **Solana**.
 
 ---
 
@@ -115,7 +98,7 @@ flowchart LR
 | **Retorno para el Inversor** | Yield de intereses de deuda (~8% histórico en PRIME). | Flujo de caja trimestral en USDC (**Fix & Hold**) + **apreciación/plusvalía del inmueble**. |
 | **Arquitectura Tecnológica** | Provenance + wrappers `wYLDS` / `PRIME` + DeFi Consortium (Kamino, Raydium). | **Solana nativo:** Metaplex Core (85% menos almacenamiento, `Freeze` & `Recovery` plugins) + **Squads Multi-Sig v4**. |
 | **Protección ante Pérdida de Llave** | Estándar autocustodial DeFi (pérdida de wallet = pérdida operativa de acceso si no hay custodia). | **Protocolo Institucional de Recuperación:** Revalidación biométrica vía **Stripe Identity** + cotejo con SPV + reemisión vía Metaplex Core. |
-| **Modelo de Negocio** | Spread financiero, originación de préstamos y tarifas de protocolo DeFi. | **SaaS Puro Asset-Light:** **$4 USD fijos/fracción** (ticket desde $200 USD) + Setup Fee ($1,000–$2,500+ USD) + Processing Fee, >80% margen bruto. |
+| **Modelo de Negocio** | Spread financiero, originación de préstamos y tarifas de protocolo DeFi. | **SaaS Puro Asset-Light (Model B):** Setup **$0 Piloto → $3,500–$12,500 USD** + **$4 USD fijos/NFT emitido** (B2B SaaS/Registry Fee, 0% fees porcentuales), >80% margen bruto. |
 | **Enfoque B2B** | Originación propia de Figure + distribución en protocolos DeFi. | **Plataforma abierta para Desarrolladores/Sponsors ("Stripe + Carta para RWA")** reduciendo tiempos de sindicación hasta 5x. |
 
 ---
@@ -127,8 +110,8 @@ flowchart LR
    * BRIDS no debe competir en tasa de deuda de corto plazo; debe posicionarse como la **capa de propiedad real y plusvalía inmobiliaria** para el mismo inversor de Solana que ya confía en activos inmobiliarios estadounidenses, pero quiere ser dueño de la propiedad (vía SPV Delaware) y no solo acreedor de un HELOC.
 2. **Diferenciación en Protección al Inversor Retail ("Sofia" y "Alex"):**
    * Mientras los tokens DeFi de crédito asumen riesgo de smart contract compuesto y pérdida irreversible de llaves privadas, BRIDS ofrece **recuperación jurídica-biométrica** (Stripe Identity + Metaplex Core + SPV).
-3. **Oportunidad Futura de Integración (Fase 3 ATS & Colateralización):**
-   * En Fase 3 (ATS 24/7 en Solana), las participaciones inmobiliarias de BRIDS podrían interactuar con ecosistemas de liquidez como **ReflectMoney** o **Kamino** (para usuarios acreditados/permisionados), habilitando liquidez secundaria o préstamos contra equity inmobiliario tokenizado.
+3. **Disciplina de Fase 1 (Sin Especulación DeFi Prematura):**
+   * En Fase 1, BRIDS evita integraciones DeFi de margen/colateralización sobre participaciones privadas Reg D/S con lock-up y prioriza la ejecución core (checkout fiat/USDC, custodia por hitos Squads v4 y Freeze/Recovery). Cualquier interoperabilidad secundaria queda estrictamente supeditada a la licencia **ATS regulado en Fase 3**.
 
 ---
 
@@ -139,6 +122,7 @@ flowchart LR
 ---
 
 ## 🔄 Historial de Revisiones SDD (Changelog)
+- **v1.2 (2026-12-05):** Recorte de explicación pedagógica extensa de HELOC y especulación prematura de Fase 3 (Kamino/ReflectMoney); alineación al modelo canónico Model B (`$0` Piloto → `$3,500–$12,500` + `$4/NFT` fijo) y foco de Fase 1.
 - **v1.1 (2026-11-27):** Incorporar sección pedagógica sobre definición y funcionamiento de un HELOC para no expertos.
 - **v1.0 (2026-11-27):** Aprobado por el usuario e integrado en el vault tras 1 ciclo de optimización con nota de 9/9.0.
 

@@ -1,12 +1,12 @@
 ---
-updated_at: 2026-09-18
+updated_at: 2026-12-05
 title: "Documento Maestro de Conceptos e Ideas Fundacionales de Negocio"
 document_id: "master-business-concepts"
-version: "1.4"
+version: "1.5"
 status: "approved"
 workflow: "core-business-concepts"
 category: "brand-context-master"
-last_updated: "2026-09-18"
+last_updated: "2026-12-05"
 tags:
   - "sdd-concept"
   - "master-concept"
@@ -41,7 +41,7 @@ graph TD
     end
 
     subgraph Business_Economics["Economía y Monetización"]
-        C4["C4: Fee Architecture & Economics<br/>(SaaS Setup + $4/Fracción Fee)"]
+        C4["C4: Fee Architecture & Economics<br/>(Model B Equity Allowance + $4/NFT SaaS Fee)"]
         C7["C7: Real Estate Investment Models<br/>(Fix&Flip, Fix&Hold, Greenfield)"]
     end
 
@@ -84,7 +84,7 @@ graph TD
 - **Custodio:** `compliance-officer`, `business-consultant`, `pitch-deck-architect`
 - **One-Liner Canónico:**
   > *"BRIDS escala su distribución en tres horizontes regulados: inicia monetizando retail en América Latina bajo Regulation S y capital acreditado en EE.UU. bajo Regulation D, adquiere un Broker-Dealer shell mediante FINRA Rule 1017 para abrir Regulation Crowdfunding en territorio estadounidense, y culmina operando un ATS institucional sobre Solana para dotar de liquidez 24/7 a los bienes raíces."*
-- **Tesis de Reutilización:** Sustenta la narrativa del *regulatory moat* y la estrategia de comercialización en pitch decks de Y Combinator y comités de Venture Capital. Detalla la mitigación penal de captación en Colombia (Art. 316 C.P.), la dolarización en Ecuador, la oferta privada en Chile (NCG 336 CMF) y la libertad contractual en Argentina (DNU 70/2023), articulando la remuneración legal de redes comerciales locales bajo la figura de Foreign Finders (FINRA Rule 2040(c)). Vinculado al documento maestro [[01 Negocio/03 Legal & Cumplimiento/hoja-ruta-regulatoria-3-fases-broker-dealer-ats.md]].
+- **Tesis de Reutilización:** Sustenta la narrativa del *regulatory moat* y la estrategia de comercialización en pitch decks de Y Combinator y comités de Venture Capital. Detalla la mitigación penal de captación en Colombia (Art. 316 C.P.), la dolarización en Ecuador, la oferta privada en Chile (NCG 336 CMF) y la libertad contractual en Argentina (DNU 70/2023), articulando en Fase 1 redes de afiliados de marketing con retainer/CPA fijo (sin compensación contingente a transacciones) y reservando la intermediación transfronteriza regulada para Fase 2 una vez operativo el Broker-Dealer miembro de FINRA. En Fase 1 rigen restricciones de transferencia Reg D/S (sin mercado secundario); el ATS institucional en Solana queda para Fase 3. Vinculado al documento maestro [[01 Negocio/03 Legal & Cumplimiento/hoja-ruta-regulatoria-3-fases-broker-dealer-ats.md]].
 
 ---
 
@@ -112,8 +112,8 @@ graph TD
 - **Archivo Atómico:** [[01 Negocio/01 Estrategia & Modelo/Business Concepts/concept-fee-architecture-unit-economics.md|concept-fee-architecture-unit-economics]]
 - **Custodio:** `business-consultant`, `pitch-deck-architect`, `compliance-officer`
 - **One-Liner Canónico:**
-  > *"Monetizamos como infraestructura SaaS: cobramos un setup de software fijo al desarrollador por desplegar su proyecto, un fee de transacción de $4 USD por fracción emitida y tarifas de procesamiento por ejecución de dispersión en Solana."*
-- **Tesis de Reutilización:** Desglosa el modelo de ingresos SaaS puro sin porcentajes (SaaS Setup Fee por tiers de $1,000–$2,500+ USD + Fee de transacción de $4 USD por fracción de $200 + Fees por corrida de dispersión tecnológica + Recovery Fees), blindando a BRIDS contra la regulación de broker-dealer y sustentando márgenes brutos >90% con múltiplos SaaS (15x–25x ARR).
+  > *"Monetizamos como infraestructura SaaS B2B: cobramos una suscripción por cupo de equity (Modelo B: $0 Piloto Génesis -> $3,500–$12,500 USD) y un B2B SaaS/Registry Fee plano de $4 USD por NFT emitido al desarrollador (sin comisiones porcentuales; el 100% del capital del inversor va directo al SPV)."*
+- **Tesis de Reutilización:** Desglosa el modelo canónico de ingresos SaaS puro sin porcentajes (Modelo B Equity Allowance: $0 USD Piloto Génesis hasta $500k de equity -> $3,500–$12,500 USD por cupo acumulado + $4 USD fijos por NFT emitido facturados al Desarrollador como SaaS/Registry Fee con valor configurable del NFT por proyecto desde $200+ USD uniforme dentro de cada SPV + tarifas fijas por corrida de dispersión tecnológica + Recovery Fees; sin cargos porcentuales sobre AUM, éxito ni trading), blindando a BRIDS contra la regulación de broker-dealer y sustentando márgenes brutos >90% con múltiplos SaaS (15x–25x ARR).
 
 ### C7: Modelos de Inversión Inmobiliaria y Estrategias de Retorno
 - **Archivo Atómico:** [[01 Negocio/01 Estrategia & Modelo/Business Concepts/concept-real-estate-investment-models.md|concept-real-estate-investment-models]]
@@ -138,7 +138,7 @@ graph TD
 - **Custodio:** `founder-ghostwriter`, `pitch-deck-architect`
 - **One-Liner Canónico:**
   > *"Invierte en bienes raíces en Estados Unidos desde $200 USD y recibe rentas en dólares con respaldo legal en el mundo real."*
-- **Tesis de Reutilización:** El núcleo de la narrativa del fundador y de captación de usuarios retail: dolarización de ahorros protegida contra la inflación, colateral físico verificable y desvinculación total de memecoins especulativas con fracciones accesibles de $200 USD ($4 de fee).
+- **Tesis de Reutilización:** El núcleo de la narrativa del fundador y de captación de usuarios retail: dolarización de ahorros protegida contra la inflación, colateral físico verificable y desvinculación total de memecoins especulativas con fracciones accesibles (valor configurable por proyecto desde $200+ USD uniforme dentro de cada SPV; el 100% del capital del inversor va directo al SPV mientras el desarrollador cubre el B2B SaaS/Registry Fee plano de $4 USD por NFT emitido).
 
 ---
 
@@ -169,12 +169,14 @@ Cuando inicialices cualquier tarea o generes un nuevo spec con `bash BRIDS-Engin
 ---
 
 ## Historial de Revisiones
+- **v1.5 (2026-12-05):** Sincronización de C4 y C6 al modelo canónico **Modelo B (Equity Allowance: $0 Piloto Génesis -> $3,500–$12,500 USD) + $4 USD fijos por NFT emitido** (B2B SaaS/Registry Fee facturado al Desarrollador, valor configurable por proyecto desde $200+ USD uniforme por SPV, 0% comisiones porcentuales, 100% del capital del inversor directo al SPV).
 - **v1.4 (2026-09-18):** Incorporación del Concepto Maestro C10 (Marco Regulatorio Transfronterizo y Licenciamiento en 3 Fases: Reg S/D, BD Shell y ATS) en el clúster Legal & Blindaje Institucional.
 - **v1.3 (2026-09-13):** Desacoplamiento de jurisdicción de SPVs en C1 (BRIDS Delaware C-Corp vs SPVs LLCs locales por inmueble) y sincronización de One-Liners.
 - **v1.2 (2026-09-13):** Sincronización de C4 a fees de transacción de software ($4/fracción, tiers de setup y dispersión trimestral) y C7.
 
 | Versión | Fecha | Autor / Agente | Resumen de Modificaciones |
 | :--- | :--- | :--- | :--- |
+| **1.5.0** | 2026-12-05 | `strategy-auditor` | Estandarización canónica de C4/C6 a Modelo B Equity Allowance ($0 Piloto -> $3,500–$12,500) + $4 USD flat B2B SaaS/Registry Fee por NFT emitido (sin comisiones porcentuales sobre AUM, éxito ni trading) y alineación de C10 a Fase 1 con afiliados de marketing fijos. |
 | **1.4.0** | 2026-09-18 | `compliance-officer`, `business-consultant` | Integración del Concepto C10: Marco Regulatorio Transfronterizo y Licenciamiento en 3 Fases (Reg S/D, FINRA BD Shell y ATS en Solana). |
 | **1.3.0** | 2026-09-13 | `compliance-officer`, `business-consultant` | Desacoplamiento de jurisdicción de SPVs inmobiliarios en C1 (BRIDS Inc. como Delaware C-Corp y SPVs independientes según la ubicación física del inmueble). |
 | **1.2.0** | 2026-09-13 | `business-consultant`, `pitch-deck-architect` | Actualización de unit economics de C4 y modelos de retorno de C7. |

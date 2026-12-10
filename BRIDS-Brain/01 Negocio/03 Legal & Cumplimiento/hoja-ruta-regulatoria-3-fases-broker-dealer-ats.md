@@ -13,9 +13,9 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-09-18T03:41:54.566Z"
 hitl_2_approved_at: "2026-09-18T03:42:21.247Z"
 status: approved
-version: "1.2"
+version: "1.3"
 created_at: 2026-09-18
-updated_at: 2026-09-18
+updated_at: 2026-12-05
 tags:
   - brids
   - sdd-approved
@@ -30,7 +30,7 @@ tags:
 > **Aprobación Integral SDD + HITL:** Validado por el motor Evaluador-Optimizador (**9/9.0**) y con doble aprobación humana (**HITL-1 Spec** y **HITL-2 Deliverable**).  
 > **Subagentes Autores:** `compliance-officer`, `business-consultant`, `pitch-deck-architect` | **Revisión:** `sdd-reviewer`.  
 > **Destinatarios:** Real Estate Sponsors, Institutional LPs, Inversionistas de Capital de Riesgo (YC), Red de Gestores LatAm.  
-> **Alcance:** Establece la hoja de ruta de comercialización y licenciamiento en 3 fases: Fase 1 (Tracción rápida sin fricción bajo Regulation S para retail internacional y Regulation D 506(c) para inversores acreditados en EE.UU., respaldada por una red de gestores bajo el marco de Foreign Finders y un marco transfronterizo estricto en Colombia, Ecuador, Chile y Argentina); Fase 2 (Adquisición de un Broker-Dealer Shell mediante FINRA Rule 1017 para habilitar Regulation Crowdfunding y venta masiva en EE.UU.); y Fase 3 (Despliegue de un Sistema Alternativo de Negociación - ATS secundario de liquidez sobre la red de Solana).
+> **Alcance:** Establece la hoja de ruta de comercialización y licenciamiento en 3 fases: Fase 1 (Tracción rápida sin fricción bajo Regulation S para retail internacional y Regulation D 506(c) para inversores acreditados en EE.UU., respaldada por una red de afiliados de marketing bajo honorarios fijos/CPA sin compensación transaccional de corretaje y un marco transfronterizo estricto en Colombia, Ecuador, Chile y Argentina); Fase 2 (Adquisición de un Broker-Dealer Shell mediante FINRA Rule 1017 —CMA de 9 a 18+ meses— para habilitar Regulation Crowdfunding y venta masiva en EE.UU.); y Fase 3 (Despliegue de un Sistema Alternativo de Negociación - ATS secundario de liquidez sobre la red de Solana).
 
 ---
 
@@ -64,15 +64,15 @@ Para resolver esta ecuación entre velocidad de ventas y cumplimiento regulatori
 
                                      │
                                      ▼ Ronda de Capital Seed / Serie A
- [ FASE 2: Adquisición de Broker-Dealer Shell ] ──► (Meses 12 a 18)
+ [ FASE 2: Adquisición de Broker-Dealer Shell ] ──► (Meses 12 a 24+)
  ├─ Operación Corporativa: Compra de BD inactivo con membresía FINRA limpia.
- ├─ Trámite Regulatorio: FINRA Rule 1017 (Continuing Membership Application - CMA).
- ├─ Equipo Clave: Designación de CCO (Series 24) y FinOP (Series 27).
+ ├─ Trámite Regulatorio: FINRA Rule 1017 (CMA realista: 9 a 18+ meses).
+ ├─ Equipo Clave: CCO (Series 24), FinOP (Series 27) y Reps (Series 7/82).
  └─ Desbloqueo Comercial: Reg CF (Retail no acreditado en EE.UU. hasta $5M/año).
 
                                      │
                                      ▼ Escala Continental
- [ FASE 3: Mercado Secundario ATS en Solana ] ──► (Meses 18 a 24+)
+ [ FASE 3: Mercado Secundario ATS en Solana ] ──► (Meses 24 a 36+)
  ├─ Registro Regulatorio: Presentación de Form ATS ante la SEC.
  ├─ Riel Tecnológico: Libro mayor secundario instantáneo con Metaplex Core.
  ├─ Liquidez 24/7: Negociación peer-to-peer regulada entre inversionistas en USDC.
@@ -95,7 +95,7 @@ La plataforma estandariza todos sus flujos de recaudación, suscripción y dispe
 1. **Colombia (Gran Volumen y Red de Gestores):**
    - **Régimen de Captación Ilegal (Decreto 4334 de 2008 y Art. 316 del Código Penal):** La Superintendencia Financiera de Colombia (SFC) sanciona la captación masiva y habitual de dinero del público sin autorización cuando se reciben fondos de más de 20 personas sin contraprestación real en bienes o servicios, o prometiendo rendimientos fijos garantizados. BRIDS elude este tipo penal porque: (i) el usuario adquiere derechos de copropiedad en una LLC de EE.UU. propietaria de un activo inmobiliario tangible; (ii) los rendimientos son variables y derivados del canon real de arrendamiento, sin tasas garantizadas; y (iii) los fondos no tocan el sistema bancario colombiano.
    - **Estatus Jurídico de USDC:** La Superintendencia de Sociedades (mediante *Oficio 100-237701*) califica a los criptoactivos como **bienes intangibles susceptibles de valoración económica**. La permuta de USDC por participaciones societarias de una entidad extranjera constituye un contrato privado válido bajo el derecho común.
-   - **Mecanismo Operativo:** El inversor convierte COP a USDC mediante plataformas puente (DolarApp, Littio, Binance) y transfiere directamente on-chain a la bóveda Squads v4 de la SPV en EE.UU.
+   - **Mecanismo Operativo (UX 100% Web2):** El inversor paga mediante checkout integrado fiat-a-USDC sobre rieles **Sphere / Bridge** (tarjeta internacional, transferencia o saldo en dólares digitales sin pasos manuales en exchanges externos), liquidando tras bambalinas en la bóveda Squads v4 de la SPV en EE.UU.
 
 2. **Ecuador (Testing Ground 100% Dolarizado):**
    - **Entorno Monetario y Legal:** El país opera bajo dolarización oficial desde el año 2000 regulada por el Código Orgánico Monetario y Financiero (COMF) y supervisada por la Superintendencia de Compañías, Valores y Seguros (SCVS) y el Banco Central del Ecuador (BCE).
@@ -121,34 +121,34 @@ La plataforma estandariza todos sus flujos de recaudación, suscripción y dispe
 | **1. Cero Retorno Garantizado** | Se comercializan "dividendos estimados según ocupación real del inmueble", nunca una "tasa de interés fija anual". | Evita la tipificación de captación ilegal de ahorro del público o emisión de pagarés bancarios. |
 | **2. Jurisdicción Foránea Exclusiva** | El Operating Agreement de la LLC emisora estipula tribunales y arbitraje en Delaware, Florida o Texas. | Mantiene el vínculo contractual amparado estrictamente en el derecho corporativo de EE.UU. |
 | **3. Cero Recaudación Bancaria Local** | Ningún fondo se deposita en cuentas bancarias a nombre de BRIDS en bancos de LatAm. Todo entra vía USDC on-chain o procesador internacional. | Impide que las superintendencias bancarias o tributarias locales congelen fondos o aleguen intermediación financiera en su territorio. |
-| **4. Red de Gestores como Lead Generation** | Los promotores locales perciben honorarios por *marketing y prospección de usuarios calificados*, jamás "comisión de corretaje bursátil". | Cumple con la figura de *Foreign Finders* (FINRA Rule 2040(c)) y desactiva el ejercicio ilegal del corretaje de valores. |
+| **4. Red de Afiliados como Marketing Fijo / CPA** | En Fase 1, los promotores locales perciben honorarios fijos o por lead calificado (CPA) por *marketing y prospección*, jamás comisiones transaccionales sobre capital levantado. | Evita el corretaje no autorizado en Fase 1; `FINRA Rule 2040(c)` (*Foreign Finders*) solo aplica cuando existe un Broker-Dealer miembro activo de FINRA (Fase 2 o BD aliado). |
 
-### D. Estructura Legal de la Red de Gestores Comerciales (Foreign Finders)
+### D. Estructura Legal de la Red de Afiliados de Marketing (Fase 1 vs. Fase 2)
 Para incentivar a promotores inmobiliarios, contadores y gestores de patrimonio en LatAm sin violar la prohibición de comisiones de intermediación de valores de la SEC ni de los reguladores locales:
-- **Figura de Foreign Finders (FINRA Rule 2040(c)):** La jurisprudencia y normativa de FINRA reconocen expresamente que personas no residentes en EE.UU. que refieren clientes foráneos bajo Regulation S pueden recibir compensación económica sin requerir registro ni licencia de broker-dealer estadounidense.
-- **Formato Contractual:** Los convenios con los gestores se suscriben con la entidad matriz tecnológica (Delaware C-Corp) bajo la denominación de **Contratos de Servicios de Marketing y Generación de Clientes Calificados (*Lead Generation & Marketing Referral Agreement*)**.
-- **Condiciones de Cumplimiento Estricto:**
-  1. El gestor se limita a presentar la plataforma y educar sobre el producto; no negocia términos ni recibe dinero en mano.
-  2. El cliente firma electrónicamente su Operating Agreement de forma directa con la SPV LLC.
-  3. El pago de comisiones se liquida en USDC o transferencia internacional, documentado mediante factura comercial de servicios de mercadeo.
+- **Fase 1 (Afiliados de Marketing con Fee Fijo / CPA — Sin FINRA BD):** Debido a que `FINRA Rule 2040(c)` aplica exclusivamente a pagos realizados por un **miembro activo de FINRA** (Broker-Dealer registrado), en Fase 1 BRIDS **no** paga compensación transaccional ligada al capital levantado. Los convenios se suscriben con la entidad matriz tecnológica (Delaware C-Corp) como **Contratos de Servicios de Marketing y Generación de Leads Calificados (*Fixed Retainer / CPA Marketing Agreement*)**.
+- **Fase 2 (Activación de FINRA Rule 2040(c) con BD Propio o Aliado):** Una vez que BRIDS opere con broker-dealer registrado en FINRA (propio en Fase 2 o aliado), podrá habilitar compensación transaccional para *Foreign Finders* bajo `FINRA Rule 2040(c)` para referidos no estadounidenses bajo Regulation S.
+- **Condiciones de Cumplimiento Estricto en Fase 1:**
+  1. El afiliado se limita a presentar la plataforma y educar sobre el producto; no negocia términos, no asesora ni recibe dinero en mano.
+  2. El cliente firma electrónicamente su Operating Agreement de forma directa con la SPV LLC y realiza su pago vía checkout integrado Sphere/Bridge.
+  3. La retribución al afiliado se liquida como honorario fijo o CPA por lead verificado, documentado mediante factura comercial de servicios de mercadeo e independiente del monto invertido.
 
 ---
 
-## 4. FASE 2: Institucionalización y Adquisición de Broker-Dealer Shell (Meses 12 - 18)
+## 4. FASE 2: Institucionalización y Adquisición de Broker-Dealer Shell (Meses 12 - 24+)
 
 Una vez alcanzada una masa crítica de transacciones y con el respaldo de capital institucional de una ronda Seed o Serie A, BRIDS da el salto a la propiedad de su infraestructura de distribución:
 
 ### A. Tesis de Adquisición de Shell vs Solicitud desde Cero
-- **El Problema del Trámite Tradicional (NMA - Rule 1013):** Registrar un Broker-Dealer nuevo ante FINRA toma de 14 a 24 meses y supera los \$250,000 USD en gastos legales y auditorías.
-- **La Solución del Broker-Dealer Shell:** Se adquiere una entidad corporativa inactiva que ya ostenta membresía activa en FINRA y registro ante la SEC. Costo de compra en el mercado secundario: **\$75,000 a \$150,000 USD**.
-- **Trámite FINRA Rule 1017 (Continuing Membership Application - CMA):** Se notifica el cambio de propiedad y control sustancial de la firma. FINRA evalúa a los nuevos accionistas y el plan tecnológico de BRIDS. Tiempo estimado de aprobación: **90 a 180 días**.
+- **El Problema del Trámite Tradicional (NMA - Rule 1013):** Registrar un Broker-Dealer nuevo ante FINRA toma de 18 a 30+ meses y supera los \$350,000+ USD en gastos legales, nómina regulatoria y auditorías.
+- **La Solución del Broker-Dealer Shell:** Se adquiere una entidad corporativa inactiva que ya ostenta membresía activa en FINRA y registro ante la SEC. Costo realista de compra + reestructuración legal/tecnológica: **\$150,000 a \$350,000+ USD** (desbloqueado únicamente con ronda Seed/Serie A).
+- **Trámite FINRA Rule 1017 (Continuing Membership Application - CMA):** Se notifica el cambio de propiedad y control sustancial de la firma. Dado el componente blockchain/Solana, la revisión CMA de FINRA toma de forma realista **9 a 18+ meses** antes de la aprobación final.
 
 ### B. Personal Clave y Licencias Regulatorias Obligatorias
-Para cumplir las exigencias de supervisión de FINRA, la filial Broker-Dealer de BRIDS incorpora profesionales certificados:
-1. **Chief Compliance Officer (CCO) con Licencia Serie 24 (General Securities Principal):** Supervisa el cumplimiento de las normas de conducta, prevención de lavado de activos y archivo de comunicaciones.
+Para cumplir las exigencias de supervisión de FINRA, la filial Broker-Dealer de BRIDS incorpora profesionales certificados con presupuesto salarial dedicado (fuera del burn austero pre-PMF):
+1. **Chief Compliance Officer (CCO) con Licencia Serie 24 (General Securities Principal):** Dedicado a tiempo completo para supervisar normas de conducta, prevención de lavado de activos y archivo de comunicaciones.
 2. **Financial and Operations Principal (FinOP) con Licencia Serie 27:** Responsable de los reportes financieros mensuales (FOCUS Reports) y el monitoreo de solvencia.
 3. **Representantes Comerciales con Serie 7 o Serie 82 (Private Securities Offerings):** Habilitados para asesorar y comercializar valores formalmente.
-4. **Requisito de Capital Neto (SEC Rule 15c3-1):** Al operar bajo un modelo no custodial donde los fondos se depositan en cuentas de escrow bancarias o bóvedas Squads independientes, el capital mínimo regulatorio requerido se mantiene en el rango bajo de **\$5,000 a \$50,000 USD**.
+4. **Requisito de Capital Neto (SEC Rule 15c3-1):** Al operar bajo un modelo no custodial donde los fondos se depositan en cuentas de escrow bancarias reguladas o bóvedas independientes, el capital mínimo regulatorio base se ubica en **\$5,000 a \$50,000 USD** (sujeto a colchón operativo exigido por FINRA durante el CMA).
 
 ### C. Desbloqueo Comercial en EE.UU. (Regulation Crowdfunding - Reg CF)
 Con la licencia de Broker-Dealer propia:
@@ -158,7 +158,7 @@ Con la licencia de Broker-Dealer propia:
 
 ---
 
-## 5. FASE 3: El Mercado Secundario ATS en Solana (Meses 18 - 24+)
+## 5. FASE 3: El Mercado Secundario ATS en Solana (Meses 24 - 36+)
 
 La cúspide de la estrategia regulatoria y tecnológica consiste en convertir a BRIDS en un centro de negociación de liquidez secundaria:
 
@@ -177,14 +177,14 @@ La cúspide de la estrategia regulatoria y tecnológica consiste en convertir a 
 
 Esta estructura responde de forma contundente a las objeciones habituales de los comités de inversión de Venture Capital:
 
-> *"Nuestra estrategia de comercialización se divide en tres horizontes calculados. En la Fase 1 eliminamos el riesgo regulatorio inicial: usamos Regulation S para capitalizar el enorme apetito de retail en América Latina (comenzando con Colombia y Ecuador) que busca refugio en dólares, y Regulation D para capital institucional en EE.UU., generando ingresos inmediatos con un margen bruto de software superior al 90%. En la Fase 2, utilizamos el capital levantado para adquirir un Broker-Dealer shell bajo la Regla 1017 de FINRA, lo que nos permite abrir la colocación de Regulation Crowdfunding para el público minorista masivo de EE.UU. Finalmente, en la Fase 3 activamos nuestra licencia de ATS sobre Solana, resolviendo la falta de liquidez histórica de los bienes raíces mediante un mercado secundario regulado 24/7."*
+> *"Nuestra estrategia de comercialización se divide en tres horizontes calculados. En la Fase 1 eliminamos el riesgo regulatorio inicial: usamos Regulation S para capitalizar el apetito de retail en América Latina (comenzando con Colombia y Ecuador) con UX Web2 vía Sphere/Bridge y afiliados de marketing bajo honorarios fijos/CPA, y Regulation D 506(c) para capital acreditado en EE.UU., generando ingresos SaaS inmediatos con margen bruto superior al 90%. En la Fase 2 (meses 12-24+), utilizamos capital Seed/Serie A para adquirir un Broker-Dealer shell bajo FINRA Rule 1017 (CMA de 9-18+ meses con CCO Series 24 y FinOP Series 27), habilitando Regulation Crowdfunding en EE.UU. Finalmente, en la Fase 3 (meses 24-36+) activamos Form ATS sobre Solana para ofrecer liquidez secundaria regulada."*
 
 ---
 
 ## 7. Próximos Pasos y Llamado a la Acción
 
 La ejecución de la Fase 1 requiere disciplina contractual y foco en la adquisición de clientes calificados:
-- **Red de Gestores y Afiliados:** Agenda una sesión de estructuración comercial para formalizar los contratos de Foreign Finders y definir las tablas de retribución por lead calificado en Colombia y Ecuador.
+- **Red de Afiliados de Marketing:** Agenda una sesión de estructuración comercial para formalizar los contratos de marketing fijo/CPA (sin compensación transaccional) y definir las tablas de retribución por lead calificado en Colombia y Ecuador.
 - **Sponsors Inmobiliarios:** Inicia el despliegue técnico del primer proyecto sindicado bajo la Master Series LLC y automatiza la dispersión de rentas en la bóveda Squads v4.
 
 ---
@@ -203,7 +203,7 @@ A continuación se detallan las fuentes legislativas primarias y los enlaces dir
 - **Cita Textual de la SEC:**
   > *"Under Rule 506(c), an issuer may engage in general solicitation or general advertising in offering and selling securities, provided that all purchasers in the offering are accredited investors, the issuer takes reasonable steps to verify their accredited investor status, and certain other conditions in Regulation D are satisfied."*
 
-### C. FINRA Rule 2040(c) — Remuneración a Foreign Finders
+### C. FINRA Rule 2040(c) — Remuneración a Foreign Finders *(Solo Fase 2 / BD Miembro FINRA)*
 - **Portal Oficial:** [FINRA Rule 2040 — Payments to Unregistered Persons](https://www.finra.org/rules-guidance/rulebooks/finra-rules/2040).
 - **Cita Textual de la Norma (Rule 2040(c)):**
   > *"Payments to Foreign Finders: A member may pay transaction-related compensation to a non-registered foreign person (a 'foreign finder') who refers non-U.S. customers to the member, provided that the member assures itself that the foreign finder is not a person who is required to be registered in the United States as a broker-dealer nor is subject to a statutory disqualification... and the customer receives a written disclosure..."*
@@ -257,5 +257,6 @@ A continuación se detallan las fuentes legislativas primarias y los enlaces dir
 
 
 ## 🔄 Historial de Revisiones (Changelog)
+- **v1.3 (2026-12-05):** Corrección de contradicciones Tier 2: eliminación de FINRA Rule 2040(c) en Fase 1 (afiliados de marketing bajo fee fijo/CPA hasta contar con BD), estandarización de checkout integrado fiat-a-USDC (Sphere/Bridge) en Colombia y ajuste realista de tiempos/costos Fase 2-3 (CMA 9-18+ meses, CCO Series 24/FinOP Series 27, ATS 24-36+ meses).
 - **v1.2 (2026-09-18):** Incorporación del marco jurídico exhaustivo del corredor LatAm (Colombia, Ecuador, Chile, Argentina), las 4 Reglas de Oro de blindaje transfronterizo y apéndice normativo con citas literales (Supersociedades Oficio 100-237701, CMF NCG 336, DNU 70/2023 Arts. 765-766 CCyC).
 - **v1.1 (2026-09-18):** Expansión del corredor LatAm en Fase 1 a Chile y Argentina con riel nativo en USDC y apéndice normativo oficial.
