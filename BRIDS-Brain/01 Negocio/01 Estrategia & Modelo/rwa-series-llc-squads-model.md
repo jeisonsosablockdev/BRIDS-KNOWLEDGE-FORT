@@ -12,9 +12,9 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-09-16T03:57:08.891Z"
 hitl_2_approved_at: "2026-09-16T03:57:56.284Z"
 status: approved
-version: "1.0"
+version: "1.1"
 created_at: 2026-09-16
-updated_at: 2026-09-16
+updated_at: 2026-12-05
 tags:
   - brids
   - sdd-approved
@@ -143,6 +143,10 @@ La siguiente tabla compila las 22 jurisdicciones en territorio estadounidense qu
 | **21** | **Illinois** | 805 ILCS 180/37-40 | 🔗 [Illinois ILCS 180/37-40](https://www.ilga.gov/legislation/ilcs/documents/080501800K37-40.htm) | IL Series LLC | **Tier 3 (Costoso: \$100/serie)** |
 | **22** | **Nevada** | Nev. Rev. Stat. § 86.296 | 🔗 [Nevada NRS Chapter 86](https://www.leg.state.nv.us/nrs/nrs-086.html#NRS086Sec296) | NV Series LLC | **Tier 3 (Costoso: \$350+/serie)** |
 
+### Nota de Validación Operativa para Piloto #1 (Title Insurance & Banca)
+> [!IMPORTANT] Validación Estatal de Series LLC
+> Aunque Texas, Florida (CS/SB 316) y Delaware reconocen estatutariamente el aislamiento horizontal de las Series LLCs, la aceptación operativa por parte de aseguradoras de título (*title companies*), bancos acreedores senior (*1st-lien lenders*) y registros locales varía por condado. Para el **Piloto #1**, BRIDS confirmará previamente con asesoría inmobiliaria/de título en el estado de origen (TX o FL) si la célula Series LLC obtiene póliza de título y crédito senior sin fricción; de existir resistencia bancaria o de título, el proyecto se desplegará por defecto en una **LLC independiente standalone** (pass-through Stablecorp de ~$350 USD).
+
 ---
 
 ## 4. Gobernanza On-Chain: 1 SPV = 1 Bóveda Squads Protocol v4
@@ -179,35 +183,40 @@ Para erradicar la opacidad en la administración de fondos, cada Serie LLC cuent
 
 ---
 
-## 5. Arquitectura de Monetización y Unit Economics (SaaS B2B)
+## 5. Arquitectura de Monetización y Unit Economics (SaaS B2B — Modelo B Canónico)
 
-El modelo financiero de BRIDS Inc. monetiza la infraestructura tecnológica sin intermediación de corretaje:
+El modelo financiero de BRIDS Inc. monetiza exclusivamente mediante **tarifas planas de software B2B** (sin comisiones porcentuales sobre AUM, éxito ni trading), preservando el blindaje Non-Broker-Dealer bajo la Sección 15(a)(1) del Exchange Act. El **100% del capital del inversionista** ingresa directamente al SPV correspondiente:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                     MATRIZ DE INGRESOS BRIDS INC.                           │
+│               MATRIZ DE INGRESOS BRIDS INC. (MODELO B CANÓNICO)             │
 └─────────────────────────────────────────────────────────────────────────────┘
 
-1. Setup & Deployment Fee ($3,000 - $7,500 USD por Serie/SPV)
-   └─ Parametrización técnica, despliegue de smart contracts Metaplex Core y Squads.
+1. SaaS Setup & Equity Allowance (Modelo B — Facturado al Desarrollador)
+   ├─ Piloto Génesis: $0 USD (hasta $500k de equity, 1er SPV cubierto)
+   ├─ Tier 1 (Renovación): $3,500 USD (hasta $500k de equity)
+   ├─ Tier 2: $5,500 USD (hasta $1M de equity)
+   ├─ Tier 3: $8,500 USD ($1M–$3M de equity)
+   └─ Tier 4 (Institucional): $12,500 USD (>$3M de equity)
 
-2. Recurring AUM Tech Fee (0.50% - 1.00% anual sobre activos sindicados)
-   └─ Mantenimiento de dashboards, orquestador de dispersión y generación de K-1.
+2. B2B SaaS / Registry Fee ($4 USD fijos por NFT emitido)
+   └─ Facturado al Desarrollador por emisión y mantenimiento de registro on-chain
+      (Valor del NFT configurable por proyecto desde $200+ USD uniforme por SPV).
 
-3. Processing & Disbursement Fee (0.25% - 0.50% sobre flujos liquidados)
-   └─ Cobro técnico por transacciones procesadas a través de rieles Sphere / Solana.
+3. Processing Fee de Dispersión Tecnológica (Tarifa fija por corrida batch)
+   └─ Cobro técnico fijo por ejecución de dispersión en Solana vía Squads v4.
 
-4. Administrative Recovery Fee ($25 - $50 USD por evento)
+4. Administrative Recovery Fee ($25 - $50 USD fijo por evento)
    └─ Re-validación de identidad (Stripe Identity) y reemisión de credenciales.
 ```
 
-### Economía Unitaria por Proyecto Inmobiliario Estándar (\$2,000,000 USD)
-- **Ingreso Inicial por Despliegue (Setup Fee):** \$5,000 USD.
-- **Ingreso Anual por Software (0.75% AUM Tech Fee):** \$15,000 USD/año.
-- **Tarifas de Procesamiento de Rentas y Desembolsos:** \$2,500 USD/año.
-- **Valor de Vida del Cliente por Proyecto a 3 Años (LTV):** \$57,500 USD.
-- **Costo Marginal de Despliegue en Solana y Servidores:** Menor a \$150 USD por SPV.
-- **Margen Bruto de Software:** Superior al 90%.
+### Economía Unitaria Ilustrativa por Proyecto Apalancado (\$2,000,000 USD)
+* **Capital Stack Típico:** \$1,400,000 USD deuda bancaria senior (70%) + **\$600,000 USD Equity Gap** sindicado en BRIDS (3,000 NFTs a \$200 USD c/u).
+* **Suscripción Modelo B (Tier 2 — Cupo hasta \$1M):** \$5,500 USD (cubre este proyecto y deja \$400k de cupo para el siguiente).
+* **B2B SaaS / Registry Fee (3,000 NFTs $\times$ \$4 USD):** \$12,000 USD.
+* **Processing Fees de Dispersión (tarifas fijas por corrida):** ~\$600–\$1,200 USD/año.
+* **Costo Marginal de Despliegue en Solana y Servidores:** Menor a \$150 USD por SPV (más ~\$350 USD si requiere LLC standalone).
+* **Margen Bruto de Software:** Superior al 90%.
 
 ### Ahorro Cuantificable para el Sponsor Inmobiliario
 Un sponsor que sindica 5 propiedades al año gasta tradicionalmente más de \$100,000 USD en estructuración legal y gestión administrativa. Con la arquitectura de Series LLCs y bóvedas Squads de BRIDS, reduce sus costos de estructuración a menos de \$35,000 USD totales, acelerando el cierre de rondas de 90 días a menos de 14 días.
@@ -254,6 +263,7 @@ Invitamos a sponsors inmobiliarios, desarrolladores y fondos de capital a inicia
 
 
 ## 🔄 Historial de Revisiones SDD (Changelog)
+- **v1.1 (2026-12-05):** Eliminación de todas las tarifas porcentuales sobre AUM y procesamiento para alinear con el modelo canónico Modelo B Equity Allowance ($0 Piloto -> $3,500–$12,500) + $4 USD flat B2B SaaS/Registry Fee por NFT emitido; añadida nota de validación de aseguradoras de título y banca para Series LLC en Piloto #1.
 - **v1.0 (2026-09-16):** Aprobado por el usuario e integrado en el vault tras 1 ciclos de optimización con nota de 9/9.0.
 
 ## 🔗 Trazabilidad

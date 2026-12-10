@@ -12,9 +12,9 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-10-17T04:51:05.049Z"
 hitl_2_approved_at: "2026-10-17"
 status: approved
-version: "1.0"
+version: "1.3"
 created_at: 2026-10-17
-updated_at: 2026-10-17
+updated_at: 2026-12-05
 tags:
   - brids
   - sdd-approved
@@ -67,9 +67,9 @@ A diferencia de análisis teóricos abstractos, este benchmark se apoya exclusiv
 | **Público Objetivo** | Propietarios residenciales particulares | Compradores y vendedores particulares | Agentes inmobiliarios tradicionales | Inversores minoristas no acreditados | Especuladores minoristas cripto | **Promotores (Sponsors), GPs, Constructoras y Family Offices** | **Inversores acreditados (Reg D 506c), globales (Reg S) y LPs** |
 | **Rol en el Activo** | Comprador principal con balance corporativo | Portal de leads + agencia de corretaje | Correduría tradicional asistida por software | Gestor de fondos ciegos (*blind pools*) | Marketplace de micro-fracciones (\$50) | **Motor de originación, estructuración celular (SPVs Delaware) y custodia** | **Escaparate de inversión directa (*deal-by-deal*), sindicación y liquidez** |
 | **Riesgo de Balance** | **Crítico:** Miles de millones en inventario | Eliminado tras cerrar RedfinNow | Cero en inmuebles; alto en costes fijos SG&A | Cero directo (el riesgo lo absorbe el fondo) | Cero para la plataforma; total para inversores | **Cero:** Software SaaS no custodial; jamás adquiere inmuebles ni deuda | **Cero:** Escaparate digital y tablón privado; jamás toma posición de contraparte |
-| **Modelo de Ingresos** | 4% a 9% margen bruto (negativo en caídas) | 18% a 25% (arrastrado por corretaje) | 18% a 19% (81% entregado a agentes) | Tarifa fija de 1.00% anual sobre AUM | 5%–6% round-trip en transacciones | **Tarifa por proyecto (\$1.5k–\$3k USD) + suscripción SaaS por gestión de cap tables** | **Success Fee (1.0%–2.5% del capital fondeado) + Trading Fee secundario (0.5%–1.0%)** |
+| **Modelo de Ingresos** | 4% a 9% margen bruto (negativo en caídas) | 18% a 25% (arrastrado por corretaje) | 18% a 19% (81% entregado a agentes) | Tarifa fija de 1.00% anual sobre AUM | 5%–6% round-trip en transacciones | **Setup Model B (\$0 Piloto → \$3,500–\$12,500 USD) + \$4 USD fijos por NFT emitido (B2B SaaS/Registry Fee al Desarrollador; valor del NFT configurable por proyecto)** | **Cero comisiones porcentuales sobre capital, patrimonio o transacciones secundarias (blindaje Exchange Act §15(a)(1))** |
 | **Toma de Decisiones Físicas** | Centralizada por contratistas internos | No aplica tras liquidar inventario | No aplica (gestión del cliente final) | Gestor profesional interno con discreción total | **Micro-DAO caótica (voto minorista por goteras)** | **Promotor local con peritaje ASTM E2018-15, custodia por hitos (AIA G702) y Backup Servicer (\$0)** | El inversor no vota goteras; audita hitos y rendimientos desde su panel |
-| **Mecanismo de Salida / Liquidez** | Venta en mercado abierto con agentes | No aplica a balance | No aplica a balance | **Puertas de rescate (máx. 5% trimestral)** | Libro de órdenes interno / DEX con slippage | Configuración técnica de estándares (Metaplex Core Permanent Delegate) | **Private Bulletin Board P2P (Fase 1) / ATS regulado por SEC/FINRA (Fase 2)** |
+| **Mecanismo de Salida / Liquidez** | Venta en mercado abierto con agentes | No aplica a balance | No aplica a balance | **Puertas de rescate (máx. 5% trimestral)** | Libro de órdenes interno / DEX con slippage | Configuración técnica de estándares (Metaplex Core Permanent Delegate) | **Cero liquidez secundaria P2P en Fase 1 (lock-ups Reg D / Reg S); ATS regulado diferido a Fase 3** |
 | **Estructura Jurídica** | VIEs consolidadas con deuda bancaria | Matriz cotizada en NASDAQ | Matriz cotizada en NYSE | Fideicomisos Maryland / Delaware Trust | Delaware LLC por propiedad | **Delaware Series LLC SPV segregada por activo (célula estanca)** | Contrato de suscripción digital del inversor en la célula de la SPV |
 | **Custodia e Identidad** | Título tradicional en registro condal | Notarías y agentes tradicionales | Registros tradicionales de condado | Cuenta en agente de transferencias registrado | Billeteras cripto sin recuperación formal | **Bóvedas Squads v4 Multisig (2-de-3) + Retención estatutaria Texas Ch. 53** | **Stripe Identity (KYC/AML) + Checkout USDC o USD fiduciario (Sphere Labs)** |
 
@@ -82,7 +82,7 @@ La **Infraestructura BRIDS** es la capa técnica y jurídica invisible para el i
 2. **Riel de Custodia por Hitos (*Milestone Escrow*):** Bóvedas multifirma en Solana (*Squads v4 Multisig 2-de-3: Compliance, Inspector y Sponsor*) donde el 100% de los fondos captados permanecen custodiados. Los desembolsos se liberan progresivamente únicamente contra certificaciones de obra física independientes (*AIA Document G702/G703*) y retención estatutaria del 10% (*Texas Property Code, Chapter 53*).
 3. **Administrador de Respaldo (*Backup Servicer*) a Coste \$0:** Cláusula de remoción y sustitución contractual (*Removal of Manager for Cause*, amparada en *6 Del. C. § 18-402*). Si el promotor quiebra, la SPV contrata a una gestora profesional sufragada con los propios fondos en custodia de la obra, costándole exactamente **\$0 USD al balance de BRIDS Inc.**
 4. **Peritaje Técnico Preventivo (ASTM E2018-15):** Auditoría física in-situ obligatoria de patologías estructurales y vicios ocultos previa a cualquier emisión de tokens.
-5. **Monetización B2B:** Tarifa de estructuración por proyecto (\$1,500 – \$3,000 USD) + suscripción mensual por administración de cap table y gobernanza celular.
+5. **Monetización B2B (Model B Canónico):** Setup Fee fijo por proyecto según *Equity Allowance* (**\$0 USD** en Piloto Génesis hasta \$500k de equity → **\$3,500–\$12,500 USD** en Tiers 1–4) + **\$4 USD fijos por NFT emitido** (*B2B SaaS/Registry Fee* facturado al desarrollador; valor del NFT configurable por proyecto desde \$200+ USD uniformes dentro de cada SPV), con **0% de comisiones porcentuales**.
 
 ---
 
@@ -91,9 +91,9 @@ La **Infraestructura BRIDS** es la capa técnica y jurídica invisible para el i
 El **Marketplace BRIDS.io** es la cara visible, interactiva y de captación de capital de la compañía, donde inversores acreditados y globales descubren y transaccionan participaciones inmobiliarias:
 1. **Inversión Directa por Activo (*Deal-by-Deal Launchpad*):** A diferencia de los fondos ciegos (*blind pools*) de **Fundrise**, en `BRIDS.io` el inversor tiene soberanía total para elegir el inmueble específico. Examina renders, fotos de alta resolución, proyecciones financieras auditadas (IRR, Cap Rate, cash flow mensual de rentas), ubicación, cronograma de obra y peritajes técnicos, participando con tickets accesibles desde **\$200 USD**.
 2. **Onboarding Fiduciario Instantáneo:** Integración fluida con **Stripe Identity** (KYC/AML) y rieles de pago duales en USDC sobre Solana o transferencias en USD fiduciario mediante **Sphere Labs**, eliminando la fricción de los procesos de suscripción analógicos de 30 días.
-3. **Mercado Secundario P2P & Tablón Privado:** En Fase 1, opera un **Private Bulletin Board** no transaccional (conforme a las exenciones de la SEC) que permite a los inversores publicar intenciones de compra/venta entre usuarios verificados con liquidación atómica sobre Solana. En Fase 2, se conecta con un **ATS / Broker-Dealer regulado por FINRA y la SEC**.
+3. **Restricción Secundaria en Fase 1 & Ruta ATS en Fase 3:** En Fase 1, **no existe liquidez secundaria P2P abierta** debido a los períodos estatutarios de bloqueo (*lock-up*) de Reg D 506(c) (12 meses) y Reg S; cualquier transferencia está restringida a excepciones legales verificadas sobre el *Master Securityholder File*. La negociación secundaria regulada en Solana se difiere estrictamente a **Fase 3** mediante un **ATS / Broker-Dealer registrado ante FINRA y la SEC**.
 4. **Curaduría Institucional (Cero Goteras ni DAOs Caóticas):** Frente a la degradación de Lofty.ai por listar viviendas residenciales individuales problemáticas gobernadas por votaciones en foros, `BRIDS.io` ofrece exclusivamente desarrollos comerciales, multifamiliares o proyectos residenciales prime promovidos por desarrolladores verificados ex-ante.
-5. **Monetización de Marketplace:** Comisión de Éxito / Listing Fee (1.0% a 2.5% del capital total fondeado) + Tarifa transaccional secundaria (0.5% a 1.0%), sin comisiones anuales de gestión de cartera sobre AUM (0% AUM fee frente al 1% de Fundrise).
+5. **Política de Cero Comisiones Porcentuales:** BRIDS.io no cobra comisiones porcentuales sobre el capital levantado, activos bajo gestión ni operaciones secundarias, evitando la clasificación de *broker-dealer* bajo Exchange Act §15(a)(1). El 100% del capital suscrito por los inversores ingresa íntegro a la SPV del inmueble.
 
 ---
 
@@ -205,6 +205,7 @@ BRIDS no compite intentando ser un fondo inmobiliario ni una inmobiliaria con pr
 - **v1.0 (2026-10-17):** Aprobado por el usuario e integrado en el vault tras 12 ciclos de optimización con nota de 9/9.0.
 - **v1.1 (2026-10-17):** Integración de la arquitectura de Marketplace de BRIDS.io (Primario deal-by-deal con tickets de \$200 USD, Secundario P2P Private Bulletin Board y modelo two-sided).
 - **v1.2 (2026-10-17):** Desacoplamiento formal en matriz comparativa de 7 columnas entre la Infraestructura BRIDS (B2B SaaS / SPV Engine) y el Marketplace BRIDS.io (B2B2C Launchpad & Trading), con diagrama de flujo y delimitación de roles.
+- **v1.3 (2026-12-05):** Eliminación de comisiones porcentuales previas de captación y negociación secundaria para alinear al modelo canónico **Model B SaaS Setup (\$0 Piloto → \$3,500–\$12,500) + \$4 USD fijos por NFT emitido** (sin tarifas porcentuales) y aclaración de cero liquidez secundaria P2P en Fase 1 (ATS diferido a Fase 3).
 
 ## 🔗 Trazabilidad
 - Artefacto de Especificación: [[00 Inbox/Specs/proptech-leaders-benchmarking.spec.md]]
