@@ -12,9 +12,9 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-09-23T03:12:09.774Z"
 hitl_2_approved_at: "2026-09-23T03:39:46.906Z"
 status: approved
-version: "1.3"
+version: "1.4"
 created_at: 2026-09-23
-updated_at: 2026-12-05
+updated_at: 2026-12-10
 tags:
   - brids
   - sdd-approved
@@ -58,7 +58,7 @@ Antes de enviar el formulario a Y Combinator Partners, validamos el cumplimiento
 | **4. Conversaciones con usuarios**    |    ⏳ PENDIENTE (DOCS)    | 3 promotores inmobiliarios externos entrevistados evaluando costos de capital; **falta adjuntar y consolidar los documentos y minutas de las conversaciones**.                                                                                    |
 | **5. Conocimiento de competidores**   |   🔍 EN PROFUNDIZACIÓN   | Mapeo preliminar listo (Lofty, RealT, Blocksquare); **en proceso de profundizar en la matriz comparativa** de comisiones, fricciones y modelo regulatorio.                                                                                        |
 | **6. Compromiso de dedicación**       |           ✅ SÍ           | Compromiso confirmado del equipo para transición 100% full-time al momento de recibir la admisión al batch de YC.                                                                                                                                 |
-| **7. Articulación clara de roles**    | ✅ SÍ (LEGAL TERCERIZADO) | Roles complementarios: Tech 1 (Producto, UI/UX & Web/PWA), Tech 2 (Solana, Rust & Backend Infra), Inmobiliario (Deals & Sponsors Blue Brick Capital). Cumplimiento legal/regulatorio formalmente tercerizado y condicionado a LOIs firmadas. |
+| **7. Articulación clara de roles**    | ✅ SÍ (LEGAL TERCERIZADO) | Roles complementarios: Tech 1 (Producto, UI/UX, Web/PWA & iOS Nativo Investor-Only), Tech 2 (Solana, Rust & Backend REST API), Inmobiliario (Deals & Sponsors Blue Brick Capital). Cumplimiento legal/regulatorio formalmente tercerizado y condicionado a LOIs firmadas. |
 | **8. Insight de iteraciones previas** |   🏗️ POR CONSTRUIRSE    | Validado que el inversor retail rechaza el riesgo de perder fondos por llaves privadas; **el módulo técnico de Freeze/Recovery asistido está diseñado y por construirse**.                                                                        |
 | **9. Claridad de "Why Now"**          |    ✅ SÍ (APETITO RWA)    | Respaldado por el **apetito y crecimiento explosivo del mercado de RWAs** (proyección a \$16T para 2030), sumado a tarifas sub-centavo de Solana y tasas de interés hipotecarias al 7%.                                                           |
 | **10. Video de 1 minuto auténtico**   |      ⏳ POR HACERSE       | Guion de 60 segundos estructurado y medido; **grabación pendiente por realizarse** entre los cofundadores.                                                                                                                                        |
@@ -154,7 +154,11 @@ Antes de enviar el formulario a Y Combinator Partners, validamos el cumplimiento
 * **Blockchain Layer:** Solana Devnet / Staging (transacciones atómicas, rentas de cuenta mínimas de 0.0029 SOL).
 * **Asset Layer:** Metaplex Core con plugins de Freeze (para cumplimiento normativo) y Recovery (en construcción, para reasignación segura de derechos).
 * **Identity & Compliance:** Stripe Identity API para verificación de documentos y biometría facial; integración con bases de datos OFAC / PEP.
-* **Web Client (Web Responsiva / PWA):** Aplicación web responsiva con checkout integrado **Sphere** y verificación **Stripe Identity**, priorizando envío rápido del Demo Link, checkout fiat-a-USDC y módulo **Freeze/Recovery** antes de cualquier desarrollo móvil nativo iOS (diferido post-PMF).
+* **Mobile & Web Clients (iOS Nativo SwiftUI + Web/PWA Fallback):**
+  1. **Cliente Exclusivo para Inversores (B2B/Admin 100% Web):** La app nativa en **iOS (SwiftUI)** atiende exclusivamente al inversor retail/acreditado (Apple FaceID + Stripe Identity iOS SDK, portafolio y notificaciones push de rentas); el onboarding de Sponsors B2B, Admin y operaciones Squads 2-de-3 / Trezor permanecen exclusivamente en Web.
+  2. **Integración Phantom & Mitigación App Store:** Integra **Phantom** móvil (ya aprobado por Apple para flujos Solana) + rieles fiat **Sphere**, enmarcado estrictamente como equity de SPV inmobiliaria (nunca coleccionables ni DEX), manteniendo **Web/PWA como fallback primario** para que eventuales demoras de App Review (2–4 semanas) jamás bloqueen un piloto ni el Demo de YC.
+  3. **REST API Compartida (Cero Lógica Duplicada):** Tanto iOS como Web/PWA consumen exactamente la misma **REST API** de backend para estado KYC, webhooks de Sphere, matemática de fracciones y estado de Freeze/Recovery.
+  4. **Enrutamiento por Jurisdicción (Reg S vs. Reg D 506(c)):** La API y el cliente iOS filtran y enrutan las ofertas visibles estrictamente según el país del usuario y su estatus KYC/acreditación.
 * **Estructura Societaria Dual:** Delaware C-Corp (compañía de software operadora de la plataforma) que no custodia fondos ni propiedades; cada inmueble es propiedad de una Delaware SPV LLC independiente que emite los títulos representativos.
 
 ---
@@ -165,7 +169,7 @@ Antes de enviar el formulario a Y Combinator Partners, validamos el cumplimiento
 
 | Fundador | Rol Principal | Dedicación | Experiencia y Responsabilidad |
 | :--- | :--- | :---: | :--- |
-| **Cofundador Tech 1** | Head of Product, UI/UX & Web/PWA | Full-Time post-YC | Diseño de sistemas de interfaz y experiencia de usuario (UI/UX), frontend web responsivo/PWA y flujo de checkout Sphere + Stripe Identity (sin app nativa iOS pre-PMF). |
+| **Cofundador Tech 1** | Head of Product, UI/UX & iOS Architect | Full-Time post-YC | Diseño UI/UX, frontend Web/PWA (fallback primario y portal B2B/Admin) y cliente móvil nativo **iOS (SwiftUI)** exclusivo para inversores (FaceID, Stripe Identity iOS SDK, Phantom + Sphere vía REST API compartida). |
 | **Cofundador Tech 2** | CTO & Solana Architect | Full-Time post-YC | Arquitectura en Solana, smart contracts en Rust (Metaplex Core plugins), indexación RPC, bóvedas Squads multi-sig e infraestructura backend. |
 | **Cofundador Inmobiliario** | Head of Real Estate & Sponsor Ops | Full-Time post-YC | Originación y underwriting de proyectos residenciales en EE.UU. (Blue Brick Capital), adquisición de promotores B2B y estructuración de Delaware SPVs. |
 
@@ -196,7 +200,7 @@ Antes de enviar el formulario a Y Combinator Partners, validamos el cumplimiento
 
 ```text
 [0:00 - 0:10] INTRODUCCIÓN DEL EQUIPO
-"Hola YC, somos los fundadores de BRIDS. Yo lidero el diseño de producto, UI/UX y la plataforma web; mi cofundador técnico lidera la arquitectura en Solana, y nuestro cofundador inmobiliario lidera la originación de inventario en EE.UU."
+"Hola YC, somos los fundadores de BRIDS. Yo lidero el diseño de producto, UI/UX y la app móvil nativa en iOS para inversores; mi cofundador técnico lidera la arquitectura en Solana y la API, y nuestro cofundador inmobiliario lidera la originación de inventario en EE.UU."
 
 [0:10 - 0:30] EL PROBLEMA Y LA SOLUCIÓN
 "Someter una propiedad a sindicación inmobiliaria en EE.UU. cuesta más de $30,000 dólares en abogados y exige cheques mínimos de $25,000. BRIDS es el software que permite a los desarrolladores sindicar inmuebles directamente en Solana desde $200 dólares por fracción, con SPVs en Delaware y protección total contra pérdida de llaves privadas."
@@ -225,7 +229,7 @@ Para completar la postulación antes del deadline de Y Combinator:
 | Área / Tarea | Responsable | Estado | Próximo Hito Concreto |
 | :--- | :--- | :---: | :--- |
 | **1. One-Liner Oficial** | Fundadores / Ghostwriter | ⏳ En Revisión | Validar versión final ($\le 50$ caracteres) sin clichés. |
-| **2. Prototipo, Web/PWA & Sphere** | Cofundador Tech 1 & CTO | 🛠️ En Ajuste | Concluir UI/UX web/PWA, checkout Sphere, Freeze/Recovery y grabar Demo Link de 2 min. |
+| **2. Prototipo, Web/PWA & iOS Investor App** | Cofundador Tech 1 & CTO | 🛠️ En Ajuste | Concluir UI/UX Web/PWA (fallback primario), cliente iOS SwiftUI (Phantom + Sphere + REST API compartida), Freeze/Recovery y grabar Demo Link de 2 min. |
 | **3. Cartas de Entendimiento (LOIs)** | Head of Real Estate | ⏳ Pendiente | Redactar y conseguir firmas de LOIs para los \$2M de Blue Brick Capital. |
 | **4. Documentación de Conversaciones** | CEO & Ops | ⏳ Pendiente | Compilar minutas y notas de validación de los 3 sponsors externos. |
 | **5. Análisis de Competidores** | Business Consultant | 🔍 En Profundización | Completar comparativa técnica y de comisiones con Lofty, RealT y Blocksquare. |
@@ -245,6 +249,7 @@ Para completar la postulación antes del deadline de Y Combinator:
 
 
 ## 🔄 Historial de Revisiones (Changelog)
+- **v1.4 (2026-12-10):** Restauración de cliente **iOS Nativo (SwiftUI)** con 4 guardrails arquitectónicos explícitos: (1) iOS exclusivo para inversores (B2B/Admin/Squads 100% Web), (2) integración Phantom + Sphere con Web/PWA como fallback primario anti-App-Review, (3) REST API compartida sin lógica duplicada, y (4) enrutamiento por jurisdicción Reg S vs. Reg D 506(c).
 - **v1.3 (2026-12-05):** Alineación Tier 2: eliminación de app nativa iOS SwiftUI del alcance pre-PMF/YC (foco en Web/PWA, checkout Sphere, Freeze/Recovery y Demo Link), gasto legal/auditoría condicionado a LOIs firmadas, y sincronización al Modelo B canónico ($0 Piloto Génesis -> $3,500-$12,500 + $4/NFT B2B SaaS/Registry Fee).
 - **v1.2 (2026-09-23):** Actualizacion de perfil de cofundadores: Cofundador Tech 1 asume UI/UX, Frontend y desarrollo nativo iOS para inversores retail
 - **v1.1 (2026-09-23):** Actualizacion del estado del proyecto: seguimiento de 10 puntos de Litmus Test (LOIs, UI/UX, legal tercerizado, RWA apetito, recovery por construir)

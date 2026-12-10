@@ -1,12 +1,12 @@
 ---
-updated_at: 2026-12-05
+updated_at: 2026-12-10
 title: "Plan Maestro de Asignación de Capital — Use of Funds YC $500,000 USD"
 type: "yc-use-of-funds"
 status: "sdd-approved"
-version: "3.3"
+version: "3.4"
 spec_id: "yc-use-of-funds-capital-plan"
 workflow: "sdd-hitl-validated"
-last_updated: "2026-12-05"
+last_updated: "2026-12-10"
 audit_cycles: 3
 audit_gaps_resolved: 10
 audit_verdict: "PASS"
@@ -52,7 +52,7 @@ tags:
 
 ## 1. Resumen Ejecutivo para YC
 
-> Con la inversión estándar de \$500,000 USD de Y Combinator, BRIDS.io construirá un foso regulatorio y técnico infranqueable como infraestructura SaaS de fraccionización de Real Estate (RWA) sobre Solana. Asignamos hasta **\$188,500** a gastos de estructuración inicial —**con desembolso de legal y auditorías escalonado detrás de LOIs firmadas de sponsors y cierre del primer piloto**—, cubriendo blindaje legal en EE.UU. (Delaware C-Corp, SPVs, Reg D 506(c)/Reg S, opinión no broker-dealer), auditorías de seguridad (smart contracts + web app), cumplimiento SEC/FINRA (auditoría GAAP, puente opcional Reg CF white-label en Fase 1.5/2, cuentas escrow, verificaciones Bad Actor 506(d)), regularización migratoria (visas O-1), residencia en San Francisco durante el batch, y propiedad intelectual (marca USPTO + IP Assignment). En Fase 1 pre-PMF enfocamos el producto en Web responsiva/PWA, checkout Sphere, módulo Freeze/Recovery y Demo funcional (sin app nativa iOS). Gracias al modelo de desarrollo desde LATAM vía EOR y al alineamiento por equity del cofundador inmobiliario, mantenemos un burn rate esbelto de **\$14,400/mes**, garantizando **~20 meses de runway**.
+> Con la inversión estándar de \$500,000 USD de Y Combinator, BRIDS.io construirá un foso regulatorio y técnico infranqueable como infraestructura SaaS de fraccionización de Real Estate (RWA) sobre Solana. Asignamos hasta **\$188,500** a gastos de estructuración inicial —**con desembolso de legal y auditorías escalonado detrás de LOIs firmadas de sponsors y cierre del primer piloto**—, cubriendo blindaje legal en EE.UU. (Delaware C-Corp, SPVs, Reg D 506(c)/Reg S, opinión no broker-dealer), auditorías de seguridad (smart contracts + web app), cumplimiento SEC/FINRA (auditoría GAAP, puente opcional Reg CF white-label en Fase 1.5/2, cuentas escrow, verificaciones Bad Actor 506(d)), regularización migratoria (visas O-1), residencia en San Francisco durante el batch, y propiedad intelectual (marca USPTO + IP Assignment). En producto, operamos una **arquitectura unificada sobre REST API compartida** (Web/PWA como fallback primario y consola B2B/Admin/Squads, más cliente **iOS Nativo SwiftUI exclusivo para inversores** con FaceID, Stripe Identity iOS SDK, Phantom + Sphere y enrutamiento por jurisdicción Reg S vs. Reg D 506(c)). Gracias al modelo de desarrollo desde LATAM vía EOR y al alineamiento por equity del cofundador inmobiliario, mantenemos un burn rate esbelto de **\$14,400/mes**, garantizando **~20 meses de runway**.
 
 ---
 
@@ -60,7 +60,7 @@ tags:
 
 | Rol | Dedicación | Compensación | Justificación |
 | :--- | :--- | :--- | :--- |
-| **Cofundador Tech 1** (Producto, UI/UX & Web/PWA) | Full-time 24/7 post-YC | \$3,000 USD/mes | Lidera experiencia de producto, diseño UI/UX, frontend web responsivo/PWA y checkout Sphere (sin app nativa iOS pre-PMF) |
+| **Cofundador Tech 1** (Producto, UI/UX, Web/PWA & iOS) | Full-time 24/7 post-YC | \$3,000 USD/mes | Lidera UI/UX, frontend Web/PWA (fallback primario y portal B2B/Admin) y cliente **iOS Nativo (SwiftUI)** exclusivo para inversores (FaceID, Stripe Identity iOS SDK, Phantom + Sphere vía REST API compartida) |
 | **Cofundador Tech 2** (Smart Contracts / Infra) | Full-time 24/7 post-YC | \$3,000 USD/mes | Lidera arquitectura Solana, smart contracts en Rust (Metaplex Core) e infraestructura backend/RPC |
 | **Cofundador Inmobiliario** (Deals / Blue Brick Capital) | Full-time (ya opera en USA) | **\$0 USD/mes** | Alineado por equity + éxito en originación de deals |
 
@@ -149,7 +149,7 @@ tags:
 
 | # | Bloque | Detalle | USD/mes |
 | :---: | :--- | :--- | ---: |
-| **1a** | Cofundador Tech 1 | Salario full-time 24/7 (producto, diseño UI/UX, frontend web responsivo / PWA) | **\$3,000** |
+| **1a** | Cofundador Tech 1 | Salario full-time 24/7 (UI/UX, Web/PWA B2B/fallback + app iOS SwiftUI exclusiva para inversores vía REST API compartida) | **\$3,000** |
 | **1b** | Cofundador Tech 2 | Salario full-time 24/7 (smart contracts, blockchain, infra) | **\$3,000** |
 | **1c** | Cofundador Inmobiliario | \$0 — Alineado por equity y volumen originado (Blue Brick Capital) | **\$0** |
 | **2** | Fuerza de Ventas B2B + B2C | Célula comercial tercerizada: prospección de sponsors inmobiliarios + red de promotores de fracciones retail | **\$3,000** |
@@ -258,6 +258,7 @@ El auditor aprobó el plan con 4 notas operativas menores que no requieren bloqu
 
 
 ## 🔄 Historial de Revisiones (Changelog)
+- **v3.4 (2026-12-10):** Restauración de cliente **iOS Nativo (SwiftUI)** exclusivo para inversores con 4 guardrails: B2B/Admin/Squads 100% Web, Phantom + Sphere con Web/PWA como fallback primario anti-App-Review, REST API compartida y enrutamiento por jurisdicción Reg S vs. Reg D 506(c).
 - **v3.3 (2026-12-05):** Alineación Tier 2: Reg D 506(b)->506(c), etiqueta opcional Fase 1.5/2 en Funding Portal DealMaker/Dalmore ($12.5k), eliminación de app nativa iOS pre-PMF (enfoque Web/PWA + Sphere + Freeze/Recovery), desembolso legal/auditoría condicionado a LOIs firmadas, y sincronización al Modelo B canónico ($0 Piloto -> $3,500-$12,500 + $4/NFT B2B SaaS/Registry Fee).
 - **v3.2 (2026-09-23):** Actualizacion de perfil de Cofundador Tech 1: UI/UX, Frontend y desarrollo nativo iOS
 - **v3.1 (2026-09-23):** Correccion y reconciliacion matematica estricta de subtotales One-Time (Equipo k, Seguridad .5k, Legal .5k) y adicion de tabla resumen de categorias
