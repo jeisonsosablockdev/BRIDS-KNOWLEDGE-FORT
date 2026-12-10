@@ -123,13 +123,13 @@ export function processAudio(audioSource: string, durationMinutes: number = 0): 
 // ─────────────────────────────────────────────────────────────────────────────
 // REQ-AR-305: Guardado y Marcado de Inteligencia Social (--bookmark-tweet / --save-ig)
 // ─────────────────────────────────────────────────────────────────────────────
-export function logSocialBookmark(platform: string, url: string, note: string): void {
-  const logFile = path.join(DEST_DIR, 'social-bookmarks-log.md');
+export function logSocialBookmark(platform: string, url: string, note: string, targetDir: string = DEST_DIR): void {
+  const logFile = path.join(targetDir, 'social-bookmarks-log.md');
   const d = new Date();
   const today = d.toISOString().split('T')[0]!;
   const timestamp = `${today} ${d.toTimeString().split(' ')[0]}`;
 
-  fs.mkdirSync(DEST_DIR, { recursive: true });
+  fs.mkdirSync(targetDir, { recursive: true });
 
   if (!fs.existsSync(logFile)) {
     const header = `---
@@ -559,6 +559,7 @@ ${tableRows}
 export interface SyncNarrativeOptions {
   force?: boolean;
   destDir?: string;
+  outputDir?: string;
   items?: IntelligenceItem[];
   todayOverride?: string;
 }
@@ -572,7 +573,7 @@ export function syncNarrativeIntelligence(
     options.todayOverride ||
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const timestamp = `${today} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
-  const destDir = options.destDir || DEST_DIR;
+  const destDir = options.outputDir || options.destDir || DEST_DIR;
   const rawDir = path.join(destDir, 'raw');
   const indexFile = path.join(destDir, 'index.md');
   const noteFilename = `${today}-narrative-radar-${slugSuffix}.md`;
@@ -621,7 +622,7 @@ export function syncNarrativeIntelligence(
 
   fs.writeFileSync(rawPath, JSON.stringify(rawPayload, null, 2), 'utf8');
   for (const item of items) {
-    logSocialBookmark(item.platform, item.url, `Señal capturada automáticamente para brief ${today}`);
+    logSocialBookmark(item.platform, item.url, `Señal capturada automáticamente para brief ${today}`, destDir);
   }
 
   const briefContent = buildBriefMarkdown(items, today, timestamp, rawFilename);
