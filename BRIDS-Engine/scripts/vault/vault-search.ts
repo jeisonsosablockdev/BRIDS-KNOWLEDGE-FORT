@@ -99,6 +99,39 @@ export function chunkMarkdown(filePath: string, relativePath: string, raw: strin
   return chunks;
 }
 
+const SKIP_DIR_NAMES = new Set(['Archive', '.git', 'node_modules']);
+
+function shouldSkipDir(dirName: string): boolean {
+  return (
+    dirName.startsWith('.') ||
+    SKIP_DIR_NAMES.has(dirName) ||
+    dirName.endsWith('-work')
+  );
+}
+
+function collectMarkdownFiles(dirPath: string): string[] {
+  const results: string[] = [];
+  let entries: fs.Dirent[];
+  try {
+    entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  } catch {
+    return results;
+  }
+
+  for (const entry of entries) {
+    if (entry.isSymbolicLink()) continue;
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      if (!shouldSkipDir(entry.name)) {
+        results.push(...collectMarkdownFiles(fullPath));
+      }
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
 export function scanVault(searchDirs: string | string[], categoryFilter?: string): VaultChunk[] {
   const dirs = Array.isArray(searchDirs) ? searchDirs : [searchDirs];
   const chunks: VaultChunk[] = [];
@@ -106,11 +139,8 @@ export function scanVault(searchDirs: string | string[], categoryFilter?: string
   for (const baseDir of dirs) {
     if (!fs.existsSync(baseDir)) continue;
 
-    const entries = fs.readdirSync(baseDir, { recursive: true, withFileTypes: true });
-    for (const entry of entries) {
-      if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
-      const parentDir = (entry as any).parentPath || baseDir;
-      const fullPath = path.join(parentDir, entry.name);
+    const mdFiles = collectMarkdownFiles(baseDir);
+    for (const fullPath of mdFiles) {
       const relativePath = path.relative(baseDir, fullPath);
       if (categoryFilter && !relativePath.toLowerCase().startsWith(categoryFilter.toLowerCase())) {
         continue;

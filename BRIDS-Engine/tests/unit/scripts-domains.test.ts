@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -99,6 +100,44 @@ describe('SPEC-SCRIPTS-005: TypeScript Domain Architecture for BRIDS-Engine/scri
     assert.ok(narrativeMod.buildRumorQuery('Solana RWA').includes('("hearing that" OR "rumor" OR "sources say")'));
     assert.equal(narrativeMod.tagFact('On-chain TVL'), '[FACT: VERIFIED] On-chain TVL');
     assert.equal(narrativeMod.tagRumor('Whisper signal'), '[RUMOR: HYPOTHESIS] Whisper signal');
+
+    const tmpRadarDir = fs.mkdtempSync(path.join(os.tmpdir(), 'brids-radar-dedup-'));
+    try {
+      const sampleItems = [
+        {
+          title: 'ReflectMoney opens HastraFi/Figure pre-deposits',
+          url: 'https://x.com/SolanaHub_/status/2106111985855176741',
+          platform: 'Twitter (X)',
+          snippet: 'ReflectMoney opens HastraFi/Figure pre-deposits.',
+        },
+        {
+          title: 'Raydium crosses $6B tokenized equities volume',
+          url: 'https://x.com/tokens/status/2106143186427228426',
+          platform: 'Twitter (X)',
+          snippet: 'Raydium crosses $6B tokenized equities volume.',
+        },
+      ];
+
+      const firstPath = narrativeMod.syncNarrativeIntelligence('test-dedup-radar', {
+        destDir: tmpRadarDir,
+        todayOverride: '2026-12-01',
+        items: sampleItems,
+      });
+      assert.ok(fs.existsSync(firstPath), 'First radar sync must write markdown file');
+
+      const secondPath = narrativeMod.syncNarrativeIntelligence('test-dedup-radar', {
+        destDir: tmpRadarDir,
+        todayOverride: '2026-12-02',
+        items: sampleItems,
+      });
+      assert.equal(secondPath, firstPath, 'Deduplication must return existing radar path when source hashes match');
+      assert.ok(
+        !fs.existsSync(path.join(tmpRadarDir, '2026-12-02-narrative-radar-test-dedup-radar.md')),
+        'Deduplication must skip writing duplicate daily radar markdown file'
+      );
+    } finally {
+      fs.rmSync(tmpRadarDir, { recursive: true, force: true });
+    }
   });
 
   it('@spec REQ-SCRIPTS-504: should unify SDD lifecycle and multi-agent task sessions in scripts/sdd/sdd-orchestrator.ts', async () => {

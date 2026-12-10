@@ -9,4 +9,4 @@ Espacio dedicado para guardar y desarrollar **tus propios conceptos, definicione
 
 ## 📌 Índice de Conceptos Propios
 
-*(Aquí se listarán tus notas de conceptos a medida que las vayamos guardando).*
+*(Sin conceptos activos; los conceptos archivados se encuentran en `00 Inbox/Archive/tier3-pruned-dec-2026/mis-conceptos/`.)*

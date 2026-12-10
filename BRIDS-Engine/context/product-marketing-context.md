@@ -1,11 +1,11 @@
 ---
-updated_at: 2026-09-25
+updated_at: 2026-12-05
 title: "Product Marketing Context: BRIDS.io"
 type: "brand-context"
 status: "active"
 workflow: "production"
-version: "1.4.0"
-last_updated: "2026-09-25"
+version: "1.5.0"
+last_updated: "2026-12-05"
 tags:
   - "brand-context"
   - "product"
@@ -18,10 +18,10 @@ tags:
 
 # Product Marketing Context: BRIDS.io
 
-*Last updated: 2026-09-25 (v1.4.0)*
+*Last updated: 2026-12-05 (v1.5.0)*
 
 > [!NOTE] Resumen Ejecutivo
-> Contexto maestro de producto y marketing para BRIDS.io: infraestructura SaaS y software Web3 en Solana para la sindicación e inversión inmobiliaria fraccionada institucional en EE.UU. Alineado a la versión 1.4 de los Conceptos Maestros de Negocio (C1-C10) y arquitectura Dual-Entity (Delaware C-Corp vs Delaware SPVs).
+> Contexto maestro de producto y marketing para BRIDS.io: infraestructura SaaS y software Web3 en Solana para la sindicación e inversión inmobiliaria fraccionada institucional en EE.UU. Alineado a la versión 1.5 de los Conceptos Maestros de Negocio (C1-C10), Modelo B (Equity Allowance) + $4 USD/NFT B2B SaaS/Registry Fee y arquitectura Dual-Entity (Delaware C-Corp vs Delaware SPVs).
 
 ## Product Overview
 **Eslogan Oficial (Brand Slogan):** *"Infraestructura Web3 segura, accesible y trazable para invertir en bienes raíces estructurados desde $200 USD"*
@@ -38,7 +38,7 @@ tags:
 - Desacoplamiento Dual-Entity estricto: BRIDS Inc. (Delaware C-Corp puramente tecnológica protegida bajo Sección 15(a)(1) Exchange Act) vs. Delaware SPV LLCs emisoras.
 - Protocolo Institucional de Recuperación (Lost-Key Recovery) vía Stripe Identity + Metaplex Core (Permanent Delegates) sin alterar la seguridad societaria.
 - Infraestructura de alta velocidad y costo sub-centavo en Solana con dispersiones no custodiales vía Squads Protocol v4.
-- Modelo de ingresos SaaS puro: cobro fijo de $4 USD por fracción emitida y setup fees por proyecto, eliminando comisiones de corretaje porcentuales.
+- Modelo de ingresos SaaS puro: Modelo B (Equity Allowance $0 Piloto Génesis -> $3,500–$12,500 USD) + B2B SaaS/Registry Fee plano de $4 USD por NFT emitido facturado al desarrollador (0% AUM/success/trading fees; 100% del capital del inversor va directo al SPV).
 - Tesis institucional RWA de vanguardia: "El Stripe + Carta para Real World Assets" con valoración a múltiplos SaaS (15x–30x ARR) y margen bruto >80%.
 
 **Tone:** Institucional, seguro, transparente, técnico-financiero de vanguardia y libre de jerga cripto especulativa.
@@ -47,9 +47,9 @@ tags:
 
 **Product type:** Plataforma SaaS de software e infraestructura de representación digital en Solana, dashboards de trazabilidad on-chain e integración de smart contracts (Metaplex Core + Squads Multi-Sig).
 
-**Business model:** Modelo Software as a Service (SaaS) puro con arquitectura de tarifas fijas:
-- **Software Transaction Fee:** Tarifa fija de $4 USD por cada fracción emitida ($200 USD), sin cobrar porcentajes sobre el capital levantado para blindar a BRIDS contra la regulación de broker-dealer.
-- **SaaS Setup & Integration Fee:** Tarifa por proyecto cobrada al desarrollador/SPV ($1,000 a $2,500+ USD según el tier) para la parametrización técnica, despliegue de contratos y dashboards.
+**Business model:** Modelo Software as a Service (SaaS) puro con arquitectura de tarifas fijas (0% comisiones porcentuales sobre AUM, éxito o trading):
+- **SaaS Setup & Equity Allowance (Modelo B):** Suscripción por cupo acumulado de equity sindicado facturada al desarrollador: **Piloto Génesis $0 USD** (hasta $500k equity, 1er SPV cubierto), **Tier 1 $3,500 USD** (hasta $500k), **Tier 2 $5,500 USD** (hasta $1M), **Tier 3 $8,500 USD** ($1M–$3M) y **Tier 4 $12,500 USD** (>$3M).
+- **B2B SaaS / Registry Fee:** Tarifa plana de **$4 USD por cada NFT emitido**, facturada al desarrollador (valor del NFT configurable por proyecto desde $200+ USD uniforme dentro de cada SPV; el 100% del capital del inversionista va directo al SPV).
 - **Processing Fee de Dispersión Tecnológica:** Tarifa fija por ejecución técnica de dispersiones de dividendos en Solana vía Squads Protocol.
 - **Fee de Recuperación Administrativa:** Tarifa de soporte técnico para la revalidación biométrica de identidad (Stripe Identity) y reemisión/transferencia técnica del NFT ante pérdida de llaves privadas.
 
@@ -146,7 +146,7 @@ Para garantizar un crecimiento institucional blindado contra riesgos de captaci�
 
 1. **Fase 1: Escalamiento Transfronterizo (Regulation S + Regulation D 506(c))**
    - **Inversionistas Internacionales (LatAm & Global):** Distribución bajo Regulation S de la SEC. Mitigación penal de captación en Colombia (Art. 316 C.P.), dolarización en Ecuador, oferta privada en Chile (NCG 336 CMF) y libertad contractual en Argentina (DNU 70/2023).
-   - **Redes Comerciales Locales (Foreign Finders):** Compensación legal de promotores no estadounidenses bajo la figura de *Foreign Finders* (FINRA Rule 2040(c)) sin requerir registro de broker-dealer en EE.UU.
+   - **Redes Comerciales Locales (Afiliados de Marketing):** Compensación fija (retainer/CPA de marketing, sin comisiones contingentes a transacciones) para promotores internacionales en Fase 1; la intermediación comercial transfronteriza regulada queda reservada para Fase 2 una vez activo un Broker-Dealer miembro de FINRA.
    - **Inversionistas en EE.UU.:** Restringido exclusivamente a inversionistas acreditados mediante colocación privada bajo Regulation D (Rule 506(c)).
 
 2. **Fase 2: Adquisición de Broker-Dealer Shell (FINRA Rule 1017)**
@@ -214,7 +214,7 @@ Para garantizar un crecimiento institucional blindado contra riesgos de captaci�
 2. **Protocolo Institucional de Recuperación de Wallet:** Conciliación entre el libro legal de socios del SPV y la blockchain ante extravío de llaves.
 3. **Integración con Stripe Identity:** Verificación KYC/AML biométrica sin almacenar datos sensibles en la infraestructura propia.
 4. **Arquitectura Metaplex Core + Squads Multi-Sig:** Estándar de NFT ligero con plugins de congelamiento programático y tesorería descentralizada.
-5. **Blindaje Broker-Dealer:** Esquema claro de monetización por tarifas fijas de software ($4 USD/fracción y setup por tiers).
+5. **Blindaje Broker-Dealer:** Esquema claro de monetización por tarifas fijas de software B2B (Modelo B Equity Allowance + $4 USD/NFT emitido al desarrollador, 0% comisiones porcentuales).
 6. **Infraestructura Bancaria y Societaria con Stablecorp:** Incorporación de entidades en EE.UU. y cuentas comerciales con rampas fiat/USDC integradas.
 7. **Tesis Institucional Asset-Light ("Stripe + Carta para RWA"):** Margen bruto superior al 80%, sin riesgo de balance inmobiliario y valoración a múltiplos de software SaaS (15x–30x ARR).
 
@@ -251,6 +251,7 @@ Para garantizar un crecimiento institucional blindado contra riesgos de captaci�
 
 | Fecha | Versión | Autor | Resumen de Cambios |
 | :--- | :--- | :--- | :--- |
+| 2026-12-05 | 1.5.0 | `strategy-auditor` | Sincronización al modelo canónico Modelo B Equity Allowance ($0 Piloto -> $3,500–$12,500) + $4 USD flat B2B SaaS/Registry Fee por NFT emitido (0% AUM/success/trading fees, 100% del capital directo al SPV). |
 | 2026-09-25 | 1.4.0 | Squad de Arquitectura de Negocio | Sincronización integral con Master Concepts v1.4 (ticket $200 USD, fee $4 USD/fracción, setup por tiers, C10 marco regulatorio transfronterizo en 3 fases, dividendos trimestrales, infraestructura bancaria Stablecorp y alineación canónica Dual-Entity Delaware C-Corp vs Delaware SPVs). |
 | 2026-09-13 | 1.1.0 | Squad Legal & Compliance | Estandarización de gobernanza de software manteniendo BRIDS Inc. como Delaware C-Corp. |
 | 2026-08-20 | 1.0.0 | BRIDS Squad | Creación del contexto maestro de producto y marketing adaptado a RWA e infraestructura Solana. |
@@ -258,6 +259,7 @@ Para garantizar un crecimiento institucional blindado contra riesgos de captaci�
 ---
 
 ## 🔄 Historial de Revisiones (Changelog)
+- **v1.5.0 (2026-12-05):** Sincronización al modelo canónico Modelo B Equity Allowance ($0 Piloto -> $3,500–$12,500) + $4 USD flat B2B SaaS/Registry Fee por NFT emitido (0% AUM/success/trading fees).
 - **v1.4.0 (2026-09-25):** Sincronización integral con Master Concepts v1.4 (ticket $200 USD, fee $4 USD/fracción, setup por tiers, C10 marco regulatorio transfronterizo en 3 fases, dividendos trimestrales, infraestructura bancaria Stablecorp y alineación canónica Dual-Entity Delaware C-Corp vs Delaware SPVs).
 - **v1.1.0 (2026-09-13):** Estandarización de gobernanza de software manteniendo BRIDS Inc. como Delaware C-Corp.
 - **v1.0.0 (2026-08-20):** Contexto maestro inicial de producto y marketing.

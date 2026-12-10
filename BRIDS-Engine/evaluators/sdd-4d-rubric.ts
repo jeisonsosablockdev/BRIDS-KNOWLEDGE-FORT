@@ -67,8 +67,11 @@ export interface FullAuditReport {
     model: string;
     cache_key: string;
     cached: boolean;
+    needs_llm_or_manual_review: boolean;
     probabilities: ClefProbabilities;
   };
+  needs_llm_or_manual_review?: boolean;
+  critical_defects?: string[];
   scoring_dimensions: {
     '1_goal_and_icp': {
       name: string;
@@ -132,6 +135,46 @@ const SPECULATIVE_PROMISE_PATTERN = /(retorno garantizado 100%|cero riesgo absol
 const MAINNET_FABRICATION_PATTERN = /(live on solana mainnet-beta|desplegado en mainnet de solana|operando en mainnet|production on solana mainnet)/i;
 const PASSIVE_CORPORATE_FILLER_PATTERN = /(se podr[ií]a argumentar que|es menester se[ñn]alar|podemos colegir|a modo de introducci[oó]n|el presente documento pretende)/gi;
 const FOUNDER_CONVICTION_PATTERN = /(construimos|eliminamos|resolvemos|brids|nuestro|optimizamos|directo|desarrollador|inversor|liquidez)/i;
+
+const NON_BD_CLAIM_PATTERN = /(non[-\s]?broker[-\s]?dealer|no[-\s]?broker[-\s]?dealer|sin\s+licencia\s+(?:de\s+)?broker[-\s]?dealer|exenci[oó]n[^\n.]{0,40}15\(a\)|exchange\s+act[^\n.]{0,40}15\(a\)\(1\))/i;
+const PERCENT_FEE_PATTERN = /(\d+(?:[.,]\d+)?\s*%\s*(?:de\s+)?(?:aum|success\s*fee|trading\s*fee|processing\s*fee|colocaci[oó]n|transacci[oó]n|comisi[oó]n\s+sobre|sobre\s+(?:el\s+)?capital)|(?:aum|success|trading|processing|colocaci[oó]n|transacci[oó]n)\s*(?:tech\s*)?fee[^\n.]{0,40}\d+(?:[.,]\d+)?\s*%)/i;
+const FINRA_2040_PATTERN = /(finra\s*(?:rule\s*)?2040\s*\(?c\)?|foreign\s+finders?)/i;
+const ACTIVE_FINRA_BD_FOR_FINDER_PATTERN = /(pagad[oa]s?\s+por\s+(?:un\s+)?broker[-\s]?dealer\s+miembro\s+(?:activo\s+)?de\s+finra|paid\s+by\s+(?:an\s+)?active\s+finra[-\s]?member\s+broker[-\s]?dealer|con\s+broker[-\s]?dealer\s+(?:activo|registrado)\s+en\s+finra)/i;
+const LIQUIDITY_24_7_PATTERN = /(liquidez\s+(?:secundaria\s+)?(?:p2p\s+)?24\/7|24\/7\s+(?:p2p\s+)?(?:secondary\s+)?liquidity|negociaci[oó]n\s+(?:p2p|peer-to-peer)\s+(?:regulada\s+)?24\/7|mercado\s+secundario\s+24\/7)/i;
+const PHASE1_REG_DS_LOCKUP_PATTERN = /(fase\s*1|phase\s*1|reg\s*[ds]|regulation\s*[ds]|d[ií]a\s*1|day\s*1|lock[-\s]?up)/i;
+const PHASE3_ATS_GATE_PATTERN = /(fase\s*3|phase\s*3|form\s*ats|reg\s*ats|regulation\s*ats)/i;
+const EXPLICIT_PHASE1_24_7_PATTERN = /(?:fase\s*1|phase\s*1)[^\n.]{0,120}24\/7/i;
+
+/**
+ * Evaluates hard legal and financial invariants that must block approval regardless of prose quality.
+ */
+export function evaluateLegalFinancialInvariants(content: string): string[] {
+  const defects: string[] = [];
+
+  if (NON_BD_CLAIM_PATTERN.test(content) && PERCENT_FEE_PATTERN.test(content)) {
+    defects.push(
+      'critical_defect: Propone comisiones porcentuales (% AUM / success / trading / colocación) mientras reclama estatus Non-Broker-Dealer o exención Exchange Act §15(a)(1).'
+    );
+  }
+
+  if (FINRA_2040_PATTERN.test(content) && !ACTIVE_FINRA_BD_FOR_FINDER_PATTERN.test(content)) {
+    defects.push(
+      'critical_defect: Cita FINRA Rule 2040(c) / Foreign Finders sin un Broker-Dealer miembro activo de FINRA que pague la compensación.'
+    );
+  }
+
+  if (
+    LIQUIDITY_24_7_PATTERN.test(content) &&
+    (EXPLICIT_PHASE1_24_7_PATTERN.test(content) ||
+      (PHASE1_REG_DS_LOCKUP_PATTERN.test(content) && !PHASE3_ATS_GATE_PATTERN.test(content)))
+  ) {
+    defects.push(
+      'critical_defect: Promete liquidez secundaria P2P 24/7 en Fase 1 bajo restricciones Reg D / Reg S sin licencia ATS.'
+    );
+  }
+
+  return defects;
+}
 
 function clampScore(value: number, max: number): number {
   return Math.max(0, Math.min(max, Number(value.toFixed(2))));
@@ -300,7 +343,20 @@ export function auditDeliverableText(text: string, specData: Record<string, any>
     );
   }
 
+  const criticalDefects = evaluateLegalFinancialInvariants(content);
+  const needsManualOrLlmReview =
+    Boolean(clefVerdict.needs_llm_or_manual_review) || clefVerdict.engine === 'heuristic-fallback';
+
   const remediationDirectives: string[] = [];
+  if (criticalDefects.length > 0) {
+    remediationDirectives.push(...criticalDefects);
+    dim2.findings.push(...criticalDefects);
+  }
+  if (needsManualOrLlmReview) {
+    remediationDirectives.push(
+      'Clef System One offline (heuristic-fallback): requiere revisión LLM o manual (needs_llm_or_manual_review) antes de aprobar >= 8.5.'
+    );
+  }
   if (dim4.detectedBanned.length > 0) {
     remediationDirectives.push(
       `Eliminar inmediatamente las siguientes muletillas de IA: ${dim4.detectedBanned.map((d) => `"${d.phrase}"`).join(', ')}.`
@@ -311,7 +367,7 @@ export function auditDeliverableText(text: string, specData: Record<string, any>
   const rubricEval = evaluateDeliverable(
     {
       goalIcp: dim1.score,
-      techRigor: dim2.score,
+      techRigor: criticalDefects.length > 0 ? Math.min(dim2.score, 1.0) : dim2.score,
       founderVoice: dim3.score,
       originalityLexicon: dim4.score
     },
@@ -319,21 +375,41 @@ export function auditDeliverableText(text: string, specData: Record<string, any>
     remediationDirectives
   );
 
-  const totalScore = Math.round(rubricEval.score * 10) / 10;
-  const technicalQaPassed = rubricEval.dimensions.techRigor >= 2.2 && rubricEval.dimensions.originalityLexicon >= 1.8;
+  let totalScore = Math.round(rubricEval.score * 10) / 10;
+  if (criticalDefects.length > 0) {
+    totalScore = Math.min(totalScore, 6.0);
+  } else if (needsManualOrLlmReview) {
+    totalScore = Math.min(totalScore, 8.4);
+  }
+
+  const technicalQaPassed =
+    rubricEval.dimensions.techRigor >= 2.2 &&
+    rubricEval.dimensions.originalityLexicon >= 1.8 &&
+    criticalDefects.length === 0;
   const functionalIcpQaPassed = rubricEval.dimensions.goalIcp >= 2.0 && rubricEval.dimensions.founderVoice >= 1.7;
-  const contractVerified = technicalQaPassed && functionalIcpQaPassed && unresolvedHandoffItems.length === 0;
+  const contractVerified =
+    technicalQaPassed &&
+    functionalIcpQaPassed &&
+    unresolvedHandoffItems.length === 0 &&
+    !needsManualOrLlmReview;
 
   return {
     total_score: totalScore,
     scale_max: SCALE_MAX,
     passing_threshold: SDD_THRESHOLD,
-    passed: totalScore >= SDD_THRESHOLD && unresolvedHandoffItems.length === 0,
+    passed:
+      totalScore >= SDD_THRESHOLD &&
+      unresolvedHandoffItems.length === 0 &&
+      criticalDefects.length === 0 &&
+      !needsManualOrLlmReview,
+    needs_llm_or_manual_review: needsManualOrLlmReview,
+    critical_defects: criticalDefects,
     clef_decision: {
       engine: clefVerdict.engine,
       model: clefVerdict.model,
       cache_key: clefVerdict.cacheKey,
       cached: clefVerdict.cached,
+      needs_llm_or_manual_review: needsManualOrLlmReview,
       probabilities: probs
     },
     scoring_dimensions: {
@@ -587,6 +663,12 @@ export function auditSpecDocument(
     d2 -= 1.5;
     defects.push('El Spec contiene afirmaciones prohibidas (retornos garantizados o falso despliegue en mainnet-beta).');
     directives.push('Eliminar cualquier afirmación prohibida del Spec.');
+  }
+  const specCriticalDefects = evaluateLegalFinancialInvariants(content);
+  if (specCriticalDefects.length > 0) {
+    d2 = Math.min(d2, 0.5);
+    defects.push(...specCriticalDefects);
+    directives.push('Corregir los defectos críticos legales/financieros antes de aprobar el Spec en HITL-1.');
   }
 
   // Dimension 3: ValidationContract Specificity (Max 2.0)

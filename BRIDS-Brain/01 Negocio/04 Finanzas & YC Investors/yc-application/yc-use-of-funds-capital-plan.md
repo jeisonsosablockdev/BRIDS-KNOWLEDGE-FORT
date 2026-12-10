@@ -1,12 +1,12 @@
 ---
-updated_at: 2026-09-23
+updated_at: 2026-12-10
 title: "Plan Maestro de Asignación de Capital — Use of Funds YC $500,000 USD"
 type: "yc-use-of-funds"
 status: "sdd-approved"
-version: "3.2"
+version: "3.4"
 spec_id: "yc-use-of-funds-capital-plan"
 workflow: "sdd-hitl-validated"
-last_updated: "2026-09-20"
+last_updated: "2026-12-10"
 audit_cycles: 3
 audit_gaps_resolved: 10
 audit_verdict: "PASS"
@@ -52,7 +52,7 @@ tags:
 
 ## 1. Resumen Ejecutivo para YC
 
-> Con la inversión estándar de \$500,000 USD de Y Combinator, BRIDS.io construirá un foso regulatorio y técnico infranqueable como infraestructura SaaS de fraccionización de Real Estate (RWA) sobre Solana. Destinamos **\$188,500** a gastos de estructuración inicial, cubriendo blindaje legal exhaustivo en EE.UU. (Delaware C-Corp, SPVs, Reg D/Reg CF, opinión no broker-dealer), auditorías de seguridad (smart contracts + web app), cumplimiento SEC/FINRA (auditoría GAAP, funding portal white-label, cuentas escrow, verificaciones Bad Actor 506(d)), regularización migratoria (visas O-1), residencia en San Francisco durante el batch, y propiedad intelectual (marca USPTO + IP Assignment). Gracias al modelo de desarrollo desde LATAM vía EOR y al alineamiento por equity del cofundador inmobiliario, mantenemos un burn rate extraordinariamente esbelto de **\$14,400/mes**. Esto, preservando un 5% de contingencia (\$25,000), nos garantiza **~20 meses de runway** — tiempo de sobra para validar el piloto con los \$2M en pipeline inmobiliario y escalar a inversores retail sin barreras regulatorias.
+> Con la inversión estándar de \$500,000 USD de Y Combinator, BRIDS.io construirá un foso regulatorio y técnico infranqueable como infraestructura SaaS de fraccionización de Real Estate (RWA) sobre Solana. Asignamos hasta **\$188,500** a gastos de estructuración inicial —**con desembolso de legal y auditorías escalonado detrás de LOIs firmadas de sponsors y cierre del primer piloto**—, cubriendo blindaje legal en EE.UU. (Delaware C-Corp, SPVs, Reg D 506(c)/Reg S, opinión no broker-dealer), auditorías de seguridad (smart contracts + web app), cumplimiento SEC/FINRA (auditoría GAAP, puente opcional Reg CF white-label en Fase 1.5/2, cuentas escrow, verificaciones Bad Actor 506(d)), regularización migratoria (visas O-1), residencia en San Francisco durante el batch, y propiedad intelectual (marca USPTO + IP Assignment). En producto, operamos una **arquitectura unificada sobre REST API compartida** (Web/PWA como fallback primario y consola B2B/Admin/Squads, más cliente **iOS Nativo SwiftUI exclusivo para inversores** con FaceID, Stripe Identity iOS SDK, Phantom + Sphere y enrutamiento por jurisdicción Reg S vs. Reg D 506(c)). Gracias al modelo de desarrollo desde LATAM vía EOR y al alineamiento por equity del cofundador inmobiliario, mantenemos un burn rate esbelto de **\$14,400/mes**, garantizando **~20 meses de runway**.
 
 ---
 
@@ -60,7 +60,7 @@ tags:
 
 | Rol | Dedicación | Compensación | Justificación |
 | :--- | :--- | :--- | :--- |
-| **Cofundador Tech 1** (Producto, UI/UX & iOS) | Full-time 24/7 post-YC | \$3,000 USD/mes | Lidera experiencia de producto, diseño UI/UX, frontend web y desarrollo móvil nativo en iOS para inversores retail |
+| **Cofundador Tech 1** (Producto, UI/UX, Web/PWA & iOS) | Full-time 24/7 post-YC | \$3,000 USD/mes | Lidera UI/UX, frontend Web/PWA (fallback primario y portal B2B/Admin) y cliente **iOS Nativo (SwiftUI)** exclusivo para inversores (FaceID, Stripe Identity iOS SDK, Phantom + Sphere vía REST API compartida) |
 | **Cofundador Tech 2** (Smart Contracts / Infra) | Full-time 24/7 post-YC | \$3,000 USD/mes | Lidera arquitectura Solana, smart contracts en Rust (Metaplex Core) e infraestructura backend/RPC |
 | **Cofundador Inmobiliario** (Deals / Blue Brick Capital) | Full-time (ya opera en USA) | **\$0 USD/mes** | Alineado por equity + éxito en originación de deals |
 
@@ -70,6 +70,9 @@ tags:
 ---
 
 ## 3. A. Gastos Únicos de Estructuración (One-Time) — \$188,500 USD
+
+> [!IMPORTANT]
+> **Disciplina de Desembolso (Stage-Gated):** Los bloques de Legal/Auditorías (\$82.5k legal + \$32.5k auditorías + \$12.5k puente FINRA) se liberan de forma escalonada condicionados a **LOIs firmadas de sponsors** y al cierre del **primer piloto**, evitando quemar capital antes de validar tracción comercial.
 
 ### 📊 Resumen Consolidado de Gastos Únicos por Categoría
 
@@ -94,7 +97,7 @@ tags:
 | **5** | Blindaje Legal Integral | Delaware C-Corp formation, SPV LLC templates, Reg D/S compliance, opinión legal no broker-dealer, Terms of Service, Privacy Policy, CCPA compliance, Founder Stock Purchase Agreements, Vesting 4yr/1yr cliff para 3 fundadores, 83(b) elections IRS (30 días), IP Assignment Agreement de 3 fundadores a la C-Corp | **\$50,000** |
 | **17** | Blue Sky Laws (Filing Estatal) | Notificación de exención en cada estado donde residan inversores (primeros 2 SPVs piloto, ~\$5k/SPV) | **\$10,000** |
 | **19** | Auditoría GAAP Inicial | Estados financieros auditados del SPV piloto bajo normas GAAP (requisito para Reg CF / Reg A+) | **\$15,000** |
-| **23** | Verificaciones Bad Actor 506(d) | Reportes certificados de antecedentes para directivos y sponsors vía CrowdCheck (requisito SEC obligatorio para usar Reg D 506(b)) | **\$2,000** |
+| **23** | Verificaciones Bad Actor 506(d) | Reportes certificados de antecedentes para directivos y sponsors vía CrowdCheck (requisito SEC obligatorio para Reg D 506(c)) | **\$2,000** |
 | **10** | Registro de Marca USPTO | Marca "BRIDS" y "BRIDS.io" en 2 clases (software + servicios financieros) | **\$2,500** |
 | **22** | Cuenta de Escrow Independiente | Setup e integración API con proveedor de escrow regulado (North Capital / Fortress Trust) para segregar fondos de inversores de la cuenta operativa de BRIDS | **\$3,000** |
 | **∑** | **Subtotal Legal & Regulatorio:** | *(\$50,000 + \$10,000 + \$15,000 + \$2,000 + \$2,500 + \$3,000)* | **\$82,500** |
@@ -111,7 +114,7 @@ tags:
 
 | # | Bloque | Detalle | USD |
 | :---: | :--- | :--- | ---: |
-| **25** | Funding Portal FINRA White-Label | Setup con Broker-Dealer o Funding Portal registrado en FINRA (DealMaker / Dalmore Group) para ofrecer Reg CF legalmente a inversores retail no acreditados | **\$12,500** |
+| **25** | Funding Portal FINRA White-Label *(Opcional Fase 1.5/2)* | Setup opcional con Broker-Dealer o Funding Portal registrado en FINRA (DealMaker / Dalmore Group) como puente para retail EE.UU. (Reg CF) en Fase 1.5/2, condicionado a tracción post-piloto | **\$12,500** |
 | **7** | Integración Sphere + Rampas Fiat | Setup con Sphere, Bridge y rampas fiat. Apertura de cuentas corporativas Mercury/Brex | **\$3,000** |
 | **24** | Cap Table Software + 409A | Carta/Pulley plan startup Año 1. Valuación 409A independiente (requisito IRS para precio de opciones post-SAFE de YC) | **\$3,500** |
 | **∑** | **Subtotal Infraestructura Financiera:** | *(\$12,500 + \$3,000 + \$3,500)* | **\$19,000** |
@@ -146,7 +149,7 @@ tags:
 
 | # | Bloque | Detalle | USD/mes |
 | :---: | :--- | :--- | ---: |
-| **1a** | Cofundador Tech 1 | Salario full-time 24/7 (producto, diseño UI/UX, frontend web y app nativa iOS) | **\$3,000** |
+| **1a** | Cofundador Tech 1 | Salario full-time 24/7 (UI/UX, Web/PWA B2B/fallback + app iOS SwiftUI exclusiva para inversores vía REST API compartida) | **\$3,000** |
 | **1b** | Cofundador Tech 2 | Salario full-time 24/7 (smart contracts, blockchain, infra) | **\$3,000** |
 | **1c** | Cofundador Inmobiliario | \$0 — Alineado por equity y volumen originado (Blue Brick Capital) | **\$0** |
 | **2** | Fuerza de Ventas B2B + B2C | Célula comercial tercerizada: prospección de sponsors inmobiliarios + red de promotores de fracciones retail | **\$3,000** |
@@ -175,7 +178,7 @@ $$\text{Capital Disponible} = \$500,000 - \$188,500_{\text{one-time}} - \$25,000
 $$\text{Runway} = \frac{\$286,500}{\$14,400\text{/mes}} = \mathbf{19.9 \text{ meses}}$$
 
 > [!IMPORTANT]
-> **19.9 meses de runway** supera el estándar mínimo de YC (18 meses) y asume **cero ingresos**. En la realidad, con \$2M del cofundador inmobiliario + 3 developers adicionales en pipeline, los minting fees (\$4/fracción) y setup fees comenzarán a generar revenue a partir del mes 3-4, extendiendo el runway significativamente.
+> **19.9 meses de runway** supera el estándar mínimo de YC (18 meses) y asume **cero ingresos**. En la realidad, con \$2M del cofundador inmobiliario + 3 developers adicionales en pipeline, el Setup SaaS Modelo B (\$3,500–\$12,500 post-piloto) y el **B2B SaaS/Registry Fee plano de \$4 USD por NFT emitido** (facturado al Desarrollador, valor configurable por proyecto) comenzarán a generar revenue desde los primeros cierres.
 
 ### Escenario con Revenue Proyectado (Conservador)
 
@@ -215,7 +218,7 @@ El auditor aprobó el plan con 4 notas operativas menores que no requieren bloqu
 ### Estrategia de Onboarding con Fee Reducido
 
 > [!TIP]
-> Para los **primeros 3-5 sponsors**, el Setup Fee de software se reduce a **\$0 – \$500 USD** (vs \$1,000 – \$2,500 estándar). BRIDS monetiza desde el Día 1 vía el **Minting Transaction Fee de \$4 por fracción** y los **Fees de Dispersión Tecnológica (\$150-\$300/batch)**. Esto acelera la adopción B2B eliminando la barrera de entrada para los primeros desarrolladores inmobiliarios.
+> Para los **primeros 3-5 sponsors**, el Setup Fee de software se reduce a **\$0 USD (Piloto Génesis hasta \$500k de equity)**. Post-piloto, aplica el **Modelo B (Equity Allowance)**: Tiers de **\$3,500 a \$12,500 USD** según cupo de equity, más un **B2B SaaS/Registry Fee plano de \$4 USD por NFT emitido** (facturado al Desarrollador, valor del NFT configurable por proyecto) y **Fees de Dispersión Tecnológica (\$150–\$300/batch)**. Esto acelera la adopción B2B eliminando la barrera de entrada inicial.
 
 ---
 
@@ -237,7 +240,7 @@ El auditor aprobó el plan con 4 notas operativas menores que no requieren bloqu
 ║ Pipeline Inmobiliario Día 1: $2M listo + $2-4M en pipeline  ║
 ║ Revenue Proyectado Año 1:    $85,000 - $125,000 USD         ║
 ║ Cap Table:                   3 fundadores (vesting 4yr/1yr) ║
-║ Unit Economics:              Fee plano $4/fracción, >90% mg ║
+║ Unit Economics:              Modelo B ($0->$3.5k-$12.5k) + $4/NFT ║
 ║ Default Status:              Default Dead → Default Alive   ║
 ║                              en mes 7 con pipeline actual   ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -255,5 +258,7 @@ El auditor aprobó el plan con 4 notas operativas menores que no requieren bloqu
 
 
 ## 🔄 Historial de Revisiones (Changelog)
+- **v3.4 (2026-12-10):** Restauración de cliente **iOS Nativo (SwiftUI)** exclusivo para inversores con 4 guardrails: B2B/Admin/Squads 100% Web, Phantom + Sphere con Web/PWA como fallback primario anti-App-Review, REST API compartida y enrutamiento por jurisdicción Reg S vs. Reg D 506(c).
+- **v3.3 (2026-12-05):** Alineación Tier 2: Reg D 506(b)->506(c), etiqueta opcional Fase 1.5/2 en Funding Portal DealMaker/Dalmore ($12.5k), eliminación de app nativa iOS pre-PMF (enfoque Web/PWA + Sphere + Freeze/Recovery), desembolso legal/auditoría condicionado a LOIs firmadas, y sincronización al Modelo B canónico ($0 Piloto -> $3,500-$12,500 + $4/NFT B2B SaaS/Registry Fee).
 - **v3.2 (2026-09-23):** Actualizacion de perfil de Cofundador Tech 1: UI/UX, Frontend y desarrollo nativo iOS
 - **v3.1 (2026-09-23):** Correccion y reconciliacion matematica estricta de subtotales One-Time (Equipo k, Seguridad .5k, Legal .5k) y adicion de tabla resumen de categorias

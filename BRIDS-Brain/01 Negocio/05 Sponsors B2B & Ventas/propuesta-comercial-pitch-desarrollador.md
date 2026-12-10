@@ -4,9 +4,9 @@ category: "01 Negocio/05 Sponsors B2B & Ventas"
 author_agents:
   - "b2b-sponsor-lead"
   - "founder-ghostwriter"
-version: "2.0.0"
+version: "2.1.0"
 created_at: 2026-09-25
-updated_at: 2026-09-26
+updated_at: 2026-12-05
 status: "active-sales-collateral"
 workflow: "sales-enablement"
 tags:
@@ -73,7 +73,7 @@ Compara lo que significa levantar capital a la antigua frente a tener tu propia 
 | **2. Proceso de Inversión** | Imprimir 80 páginas, firmar en notaría y transferir por ventanilla bancaria. | **Checkout digital en 3 minutos** desde cualquier móvil o computadora. | **Cero fricción de cierre:** el inversor entra en caliente. |
 | **3. Negociación de Términos** | Cada socio de \$50k exige cambiar cláusulas del Operating Agreement. | **Emisión fraccionada estandarizada (\$200 USD):** Todos bajo las mismas reglas. | **Cero desgaste contractual:** No renegocias términos con nadie. |
 | **4. Atención al Inversionista** | Docenas de correos y llamadas semanales preguntando *"cómo va mi dinero"*. | **Dashboard interactivo:** Avances de obra, fotos y certificaciones en 1 clic. | **Recuperas 15 horas semanales** de tu equipo directivo. |
-| **5. Cierre Fiscal (Taxes)** | Perseguir contadores y pagar \$200 por cada K-1 (\$8,000/año). | **Retención en origen + Formulario 1042-S / 1065 vía API por \$1 USD.** | **Cero pesadillas contables** ni sustos con el IRS. |
+| **5. Cierre Fiscal (Taxes)** | Perseguir contadores y pagar \$200 por cada K-1 (\$8,000/año). | **Automatización contable ECI/K-1 o estructura vía blocker corporativo (según memo CPA).** | **Flujo fiscal estandarizado** y costos predecibles por proyecto. |
 
 ---
 
@@ -120,10 +120,9 @@ Sabemos las preguntas que te estás haciendo. Aquí tienes las respuestas claras
 > **Solo contabilizamos los \$600,000 USD que colocas en la plataforma.** La hipoteca bancaria mantiene su gravamen de primer grado (*1st Lien*) intacto sobre el inmueble, y jamás te cobramos un centavo sobre la deuda que te otorgó el banco.
 
 ### ❓ 3. "¿Qué pasa si entran 500 personas? ¿Me volveré loco con los impuestos y K-1s?"
-> **CERO TRABAJO PARA TI.**  
-> * **Inversionistas Internacionales (la gran mayoría):** Firman su **Formulario W-8BEN en 30 segundos** en la web. No presentan declaración en EE.UU. ni reciben K-1. La plataforma retiene el impuesto en cada pago de renta y en enero les emite automáticamente su **Formulario 1042-S oficial vía API por \$1 USD**.
-> * **Compras Grandes (un inversor que mete \$100,000 USD / 500 fracciones):** Firma **un solo W-8BEN** (válido por 3 años) y recibe **un solo Formulario 1042-S anual**. Cero papeleo repetitivo.
-> * **Inversionistas de EE.UU.:** La declaración de la sociedad y los K-1s se emiten con software masivo homologado ante el IRS (TaxZerone) por una tarifa plana de **\$180 USD por proyecto**, eliminando las facturas de miles de dólares de contadores tradicionales.
+> **GESTIÓN FISCAL AUTOMATIZADA Y TRANSPARENTE.**  
+> * **Inversionistas Internacionales (Reg S):** La propiedad de bienes raíces en EE.UU. a través de una LLC transparente (*pass-through*) genera normalmente ingreso conectado efectivamente con EE.UU. (**ECI**), sujeto a retención **IRC §1446** (Formularios **8804/8805**), **Schedule K-1 (Form 1065)** y declaración **Form 1040-NR**. Para inversionistas que prefieran evitar la presentación directa en EE.UU., el SPV puede estructurarse mediante un **vehículo corporativo (*corporate blocker*)** sujeto a dictamen de CPA en EE.UU. (pendiente de memo fiscal definitivo), lo que habilitaría el tratamiento de dividendos bajo **W-8BEN / Form 1042-S**.
+> * **Inversionistas de EE.UU. (Reg D 506(c)):** La declaración de la sociedad (Form 1065) y los **Schedule K-1** se generan de forma automatizada mediante software contable homologado ante el IRS (TaxZerone / socio CPA) con tarifa plana por proyecto, eliminando la carga manual de tu oficina.
 
 ### ❓ 4. "¿Mis inversionistas necesitan saber de criptomonedas o tener billeteras complejas?"
 > **NO.** La experiencia de usuario es **100% Web2 tradicional**:  
@@ -151,7 +150,7 @@ Para que experimentes la velocidad de nuestra infraestructura sin arriesgar capi
 
 
 ### ¿Cómo Gana BRIDS?
-Nosotros solo cobramos si tú ganas: la plataforma percibe una **tarifa fija de software de \$4 USD por cada fracción de \$200 USD emitida** en el momento en que tus inversionistas aportan el capital. Si tú no fondeas, nosotros no ganamos.
+Operamos como infraestructura SaaS B2B pura (`0%` comisiones porcentuales sobre capital levantado, AUM o trading): el **100% del capital aportado por tus inversionistas ingresa directamente al SPV** del proyecto. BRIDS factura directamente al desarrollador una **suscripción de capacidad de equity (Modelo B: `$0` Piloto Génesis -> `$3,500–$12,500 USD`)** más un **B2B SaaS / Registry Fee plano de `$4 USD` por cada NFT emitido** (con valor nominal configurable por proyecto desde `$200+ USD` uniforme dentro de cada SPV).
 
 ---
 
@@ -163,7 +162,7 @@ Nosotros solo cobramos si tú ganas: la plataforma percibe una **tarifa fija de 
 | **¿Crea el SPV y la Cuenta Bancaria?** | No (contratas gestores) | ❌ No (solo software) | Compran tu casa con descuento | ✅ **SÍ (Todo incluido)** |
 | **¿Conserva tu Marca y Reputación?** | ✅ Sí (Analógico) | ✅ Sí | ❌ No (Marca de ellos) | ✅ **SÍ (Tu propio portal)** |
 | **Tiempo para Salir al Mercado** | 60 a 90 días | 30 a 60 días | 30 a 60 días | **Menos de 10 días hábiles** |
-| **Gestión Fiscal de Inversores** | \$200/K-1 manual | Manual o módulo costoso | Sin soporte formal | **Automatizada por API (\$1 USD)** |
+| **Gestión Fiscal de Inversores** | \$200/K-1 manual | Manual o módulo costoso | Sin soporte formal | **Automatización ECI / K-1 o Blocker (según CPA)** |
 | **Re-inversión en tus Siguientes Deals** | Manual caso por caso | Manual por email | No aplicable | **1 Clic en tu base cautiva** |
 | **Riesgo Financiero de Prueba** | Muy Alto | Alto | Pérdida de control | **CERO ABSOLUTO** |
 
@@ -175,14 +174,20 @@ Una vez que completes tu primer levantamiento y valides la eficiencia del sistem
 
 | Nivel de Suscripción | Cupo de Recaudo de Equity | Proyectos Típicos | Cuota de Capacidad | Tarifa por Fracción |
 | :--- | :---: | :---: | :---: | :---: |
-| **Proyecto Piloto (Génesis)** | **Hasta \$500,000 USD** | 1 a 2 proyectos | **\$0 USD (100% Bonificado)** | \$4 USD / fracción |
-| **Tier 1 (Renovación)** | **Hasta \$500,000 USD** | 1 a 2 proyectos | **\$3,500 USD** | \$4 USD / fracción |
-| **Tier 2** | **Hasta \$1,000,000 USD** | 1 a 3 proyectos | **\$5,500 USD** | \$4 USD / fracción |
-| **Tier 3** | **\$1,000,000 a \$3,000,000 USD** | 2 a 5 proyectos | **\$8,500 USD** | \$4 USD / fracción |
-| **Tier 4 (Institucional)** | **Más de \$3,000,000 USD** | Cartera Ilimitada | **\$12,500 USD** | \$4 USD / fracción |
+| **Proyecto Piloto (Génesis)** | **Hasta \$500,000 USD** | 1 a 2 proyectos | **\$0 USD (100% Bonificado)** | \$4 USD / NFT emitido (B2B SaaS/Registry Fee) |
+| **Tier 1 (Renovación)** | **Hasta \$500,000 USD** | 1 a 2 proyectos | **\$3,500 USD** | \$4 USD / NFT emitido (B2B SaaS/Registry Fee) |
+| **Tier 2** | **Hasta \$1,000,000 USD** | 1 a 3 proyectos | **\$5,500 USD** | \$4 USD / NFT emitido (B2B SaaS/Registry Fee) |
+| **Tier 3** | **\$1,000,000 a \$3,000,000 USD** | 2 a 5 proyectos | **\$8,500 USD** | \$4 USD / NFT emitido (B2B SaaS/Registry Fee) |
+| **Tier 4 (Institucional)** | **Más de \$3,000,000 USD** | Cartera Ilimitada | **\$12,500 USD** | \$4 USD / NFT emitido (B2B SaaS/Registry Fee) |
 
 * **Sin mensualidades forzadas:** No pagas mensualidades cuando estés esperando una licencia municipal o en diseño arquitectónico.
+* **Valor configurable del NFT por proyecto:** Cada SPV define un valor nominal uniforme por NFT desde **\$200+ USD**; el fee de registro SaaS de **\$4 USD/NFT** se factura al Desarrollador (`0%` comisiones porcentuales; `100%` del capital del inversor va directo al SPV).
 * **Flexibilidad Total de Cartera:** Un solo cupo de \$1,000,000 USD se puede consumir en un proyecto grande o repartir en **dos o tres proyectos simultáneos**.
+
+---
+
+## 🔄 Historial de Revisiones
+- **v2.1.0 (2026-12-05):** Eliminada redacción contingente al éxito (*"solo cobramos si fondeas"*); actualizado a B2B SaaS/Registry Fee plano (`$4 USD` por NFT emitido facturado al Desarrollador, valor configurable desde `$200+ USD` uniforme por SPV, `0%` comisiones porcentuales) y reemplazada afirmación fiscal simplificada por divulgación precisa de **ECI / K-1 / IRC §1446** (con opción de *corporate blocker* pendiente de memo CPA).
 
 ---
 

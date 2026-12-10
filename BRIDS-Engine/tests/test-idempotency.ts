@@ -330,6 +330,11 @@ Agenda una sesión técnica con el equipo de estructuración en sponsors@brids.i
     const refinedDeliverableData = JSON.parse(fs.readFileSync(sddSpecJson, 'utf8'));
     assert(refinedDeliverableData.hitl_checkpoints.hitl_2_deliverable_approval.user_feedback.length > 0, 'Feedback de HITL-2 registrado');
 
+    if (refinedDeliverableData.status !== 'deliverable_review') {
+      const reEval = orchestrator.evaluateDraft(testSddSlug, pristineDraft, 3);
+      assert(reEval.passed, 'Re-evaluación de borrador limpio tras refine-deliverable retorna a deliverable_review');
+    }
+
     execSync(`node "${sddScript}" approve-deliverable "${testSddSlug}"`, { stdio: 'pipe' });
     assert(fs.existsSync(sddDeliverable), 'Entregable aprobado en HITL-2 es promovido al vault canónico');
 

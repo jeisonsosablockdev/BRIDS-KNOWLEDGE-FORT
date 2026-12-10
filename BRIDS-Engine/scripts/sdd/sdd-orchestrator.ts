@@ -292,15 +292,76 @@ export function promoteDevelopToMain(push: boolean = false): { sourceBranch: str
 // CORE SDD COMMANDS (DELEGATED TO TaskOrchestrator — 3-ROLE ARCHITECTURE)
 // -------------------------------------------------------------
 
+export interface LowRoiGateResult {
+  flagged: boolean;
+  reasons: string[];
+}
+
+const LOW_ROI_PATTERNS: Array<{ pattern: RegExp; reason: string }> = [
+  {
+    pattern: /\b(margin[-_\s]?collateral|yield[-_\s]?bearing.*margin|amm\b|raydium|kamino|perpetual|lending[-_\s]?pool)\b/i,
+    reason: 'Pre-PMF DeFi scope creep (margin collateral / AMM / lending) before core Phase 1 shipping.',
+  },
+  {
+    pattern: /\b(native[-_\s]?ios|ios[-_\s]?app)\b/i,
+    reason: 'Premature native iOS app scope for a pre-revenue 2-dev team.',
+  },
+  {
+    pattern: /\b(pestel|porter|vrio|business[-_\s]?model[-_\s]?canvas)\b/i,
+    reason: 'Generic academic MBA framework (PESTEL/Porter/VRIO/BMC) without direct revenue or LOI impact.',
+  },
+  {
+    pattern: /\b(blackstone|breit|compass|redfin|opendoor|zillow|fundrise|yieldstreet|cadre|arrived|crowdstreet|lofty|parcl|realt)\b.*\b(benchmark|analisis|analysis)\b|\b(benchmark|analisis|analysis)\b.*\b(blackstone|breit|compass|redfin|opendoor|zillow|fundrise|yieldstreet|cadre|arrived|crowdstreet|lofty|parcl|realt)\b/i,
+    reason: 'Redundant individual PropTech/competitor benchmark (use master comparison table instead).',
+  },
+  {
+    pattern: /\blegal[-_\s]?templates\b/i,
+    reason: 'Generic CC0 legal-template sync distraction instead of actual Reg D/S or Series LLC closing docs.',
+  },
+];
+
+/**
+ * Evaluates whether a discover/init request violates the 30-day "Revenue or Demo Test" or Anti-Redundancy gate.
+ */
+export function evaluateLowRoiGate(input: {
+  slug?: string;
+  title?: string;
+  goal?: string;
+  query?: string;
+  targetFolder?: string;
+}): LowRoiGateResult {
+  const combined = [input.slug, input.title, input.goal, input.query].filter(Boolean).join(' ');
+  const reasons: string[] = [];
+
+  for (const rule of LOW_ROI_PATTERNS) {
+    if (rule.pattern.test(combined)) {
+      reasons.push(rule.reason);
+    }
+  }
+
+  return {
+    flagged: reasons.length > 0,
+    reasons,
+  };
+}
+
 export function discoverSkills(query?: string, targetFolder?: string) {
   if (!query) {
     console.error('❌ Uso: sdd-orchestrator discover "<idea o requerimiento>" ["<target-folder>"]');
     process.exit(1);
   }
+  const gate = evaluateLowRoiGate({ query, targetFolder });
   const result = taskOrchestrator.discoverSkills(query, targetFolder);
   console.log('\n' + '═'.repeat(80));
   console.log(`🔍 DESCUBRIMIENTO DE SKILLS & AGENTES (HITL-0): "${query}"`);
   console.log('═'.repeat(80));
+  if (gate.flagged) {
+    console.log('⚠️  VALUE GATE WARNING ("Revenue or Demo Test" / Anti-Redundancy):');
+    for (const r of gate.reasons) {
+      console.log(`   • ${r}`);
+    }
+    console.log('   → `init` bloqueará este spec a menos que se pase `--force-low-roi`.\n');
+  }
   console.log('📚 Top Skills Recomendadas (BRIDS-Engine/skills/):');
   for (const s of result.skills) {
     console.log(`   • ${s.skillId.padEnd(28)} (Score: ${s.relevanceScore}) — ${s.reason}`);
@@ -356,17 +417,32 @@ export function initSpec(
   featureOverride?: string,
   approvedSkillsStr?: string,
   teamworkScaleArg?: string,
-  teamworkIntegrityArg?: string
+  teamworkIntegrityArg?: string,
+  forceLowRoi: boolean = false
 ) {
   if (!slug || !title || !targetFolder) {
     console.error(
-      '❌ Uso: sdd-orchestrator init <slug> "<titulo>" "<target-folder>" "<subagents>" "[icp]" "[goal]" [--skills s1,s2] [--teamwork full|small|review|proof] [--integrity development|demo|benchmark]'
+      '❌ Uso: sdd-orchestrator init <slug> "<titulo>" "<target-folder>" "<subagents>" "[icp]" "[goal]" [--skills s1,s2] [--teamwork full|small|review|proof] [--integrity development|demo|benchmark] [--force-low-roi]'
     );
     process.exit(1);
   }
 
   const cleanSlug = sanitizeSlug(slug);
   const paths = getSpecPaths(cleanSlug);
+  const isAutomatedTestSlug = cleanSlug.startsWith('test-') || cleanSlug.startsWith('smoke-');
+
+  if (!forceLowRoi && !isAutomatedTestSlug) {
+    const gate = evaluateLowRoiGate({ slug: cleanSlug, title, goal, targetFolder });
+    if (gate.flagged) {
+      const msg = [
+        `🛑 VALUE GATE REJECTED ("Revenue or Demo Test" / Anti-Redundancy) para "${cleanSlug}":`,
+        ...gate.reasons.map((r) => `   • ${r}`),
+        '   Usa `--force-low-roi` solo si el usuario aprobó explícitamente esta excepción.',
+      ].join('\n');
+      console.error(msg);
+      throw new Error(msg);
+    }
+  }
 
   const normalizedTarget = targetFolder.replace(/^\/+|\/+$/g, '');
   const isValidVaultFolder = VALID_VAULT_PREFIXES.some(
@@ -404,7 +480,6 @@ export function initSpec(
   }
 
   const detectedFeature = resolveFeatureBranch(featureOverride, ROOT_DIR, cleanSlug);
-  const isAutomatedTestSlug = cleanSlug.startsWith('test-') || cleanSlug.startsWith('smoke-');
 
   if (
     detectedFeature &&
@@ -553,6 +628,22 @@ export function evaluateDraft(slug: string, draftContent: string, cycleOverride:
   console.log(`   Técnica/Fuentes: ${report.scoring_dimensions['2_technical_veracity'].score} / 2.5 (Clef P=${report.scoring_dimensions['2_technical_veracity'].clef_probability})`);
   console.log(`   Voz Fundadora:   ${report.scoring_dimensions['3_founder_voice'].score} / 2.0 (Clef P=${report.scoring_dimensions['3_founder_voice'].clef_probability})`);
   console.log(`   Originalidad:    ${report.scoring_dimensions['4_lexical_originality'].score} / 2.0 (Clef P=${report.scoring_dimensions['4_lexical_originality'].clef_probability})`);
+
+  const isHeuristicFallback = report.clef_decision?.engine === 'heuristic-fallback';
+  if (isHeuristicFallback) {
+    data.status = 'frozen_for_arbitration';
+    if (data.evaluation) {
+      (data.evaluation as Record<string, unknown>).needs_manual_or_llm_review = true;
+    }
+    vaultGateway.saveSpec(slug, data);
+    console.log(
+      `   🛑 BLOQUEO DE FALLBACK HEURÍSTICO (needs_manual_or_llm_review): El motor Clef usó 'heuristic-fallback' (Ollama offline).`
+    );
+    console.log(
+      `   El entregable NO puede promoverse a 'deliverable_review' (${report.total_score}/9.0) sin revisión LLM o arbitraje manual -> estado: 'frozen_for_arbitration'.`
+    );
+    return { passed: false, frozen: true, needs_manual_or_llm_review: true, report, data };
+  }
 
   if (passed) {
     console.log(`   🎉 ¡APROBADO POR EL VALIDADOR ADVERSARIAL! Nota >= ${report.passing_threshold}`);
@@ -906,6 +997,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
           : undefined;
       const integrityFlagIdx = args.indexOf('--integrity');
       const teamworkIntegrityArg = integrityFlagIdx >= 0 ? args[integrityFlagIdx + 1] : undefined;
+      const forceLowRoiIdx = args.indexOf('--force-low-roi');
+      const forceLowRoi = forceLowRoiIdx >= 0;
 
       const excludedIndices = new Set<number>();
       if (skillsFlagIdx >= 0) {
@@ -922,6 +1015,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
         excludedIndices.add(integrityFlagIdx);
         excludedIndices.add(integrityFlagIdx + 1);
       }
+      if (forceLowRoiIdx >= 0) {
+        excludedIndices.add(forceLowRoiIdx);
+      }
 
       const cleanArgs = args.filter((_, idx) => !excludedIndices.has(idx));
       if (cleanArgs[3] && VALID_VAULT_PREFIXES.some((p) => cleanArgs[3]!.replace(/^\/+|\/+$/g, '').startsWith(p))) {
@@ -935,7 +1031,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
           undefined,
           approvedSkillsArg,
           teamworkScaleArg,
-          teamworkIntegrityArg
+          teamworkIntegrityArg,
+          forceLowRoi
         );
       } else if (cleanArgs.length <= 4 && (!cleanArgs[3] || !cleanArgs[3].includes('/'))) {
         initSession(cleanArgs[1], cleanArgs[2], cleanArgs[3], cleanArgs[4]);
@@ -950,7 +1047,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
           undefined,
           approvedSkillsArg,
           teamworkScaleArg,
-          teamworkIntegrityArg
+          teamworkIntegrityArg,
+          forceLowRoi
         );
       }
       break;

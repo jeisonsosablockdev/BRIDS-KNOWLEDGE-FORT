@@ -4,10 +4,10 @@ category: "01 Negocio/05 Sponsors B2B & Ventas"
 author_agents:
   - "b2b-sponsor-lead"
   - "business-consultant"
-version: "1.1.0"
+version: "1.2.0"
 created_at: 2026-09-25
-updated_at: 2026-09-25
-status: "in-review-team"
+updated_at: 2026-12-05
+status: "approved"
 workflow: "sales-enablement"
 tags:
   - "b2b-sales"
@@ -22,10 +22,10 @@ tags:
 
 # Propuesta de Lanzamiento GTM: Genesis Sponsor Program & Comparativa de Modelos B2B
 
-> [!NOTE] Propósito del Documento para Decisión del Equipo
+> [!NOTE] Decisión Canónica Aprobada: Modelo B (Equity Allowance) + $4 USD/NFT
 > Este documento presenta la estrategia comercial Go-To-Market (GTM) para captar a los primeros **3 a 5 promotores inmobiliarios (Sponsors / GPs)** mediante una oferta de lanzamiento agresiva con **\$0 USD de costo de setup en su primer proyecto (SPV cubierto por BRIDS)**.
-> 
-> Para definir la estructura comercial definitiva, se detallan **dos modelos alternativos de pricing** con sus respectivas tablas de márgenes, tratamiento de SPVs y **ejemplos ilustrativos paso a paso basados en operaciones reales de Real Estate**.
+>
+> **Decisión Ratificada (v1.2.0):** El equipo aprobó oficialmente el **Modelo B (Equity Allowance)** (`$0` Piloto Génesis -> `$3,500–$12,500` por cupo de equity) + un **B2B SaaS / Registry Fee plano de `$4 USD` por cada NFT emitido** facturado al Desarrollador (valor del NFT configurable por proyecto desde `$200+ USD` uniforme dentro de cada SPV; `0%` comisiones porcentuales; `100%` del capital del inversionista directo al SPV). El Modelo A se conserva abajo únicamente como referencia histórica comparativa.
 
 ---
 
@@ -214,17 +214,12 @@ Para cualquiera de los dos modelos que apruebe el equipo, la bonificación del *
 
 ---
 
-## 7. Guía de Discusión y Votación para el Equipo
+## 7. Ratificación Canónica del Modelo B y Changelog
 
-Para la reunión de decisión entre los cofundadores, estas son las preguntas clave a votar:
+> ✅ **Decisión Cerrada (2026-12-05):** Se ratifica formalmente el **Modelo B (Suscripción por Cupo de Equity)** + **B2B SaaS / Registry Fee plano de `$4 USD` por NFT emitido** (facturado al Desarrollador, valor configurable desde `$200+ USD` uniforme por SPV, `0%` comisiones porcentuales sobre AUM/éxito/trading, `100%` del capital del inversor directo al SPV). Queda cerrada la votación abierta de equipo y sincronizado con `propuesta-comercial-pitch-desarrollador.md` y `master-business-concepts.md`.
 
-1. **¿Qué valoran más nuestros primeros sponsors?**  
-   * Si buscan **simplicidad absoluta de cotización** $\rightarrow$ Elegir **Modelo A** (por edificio).  
-   * Si son desarrolladores sofisticados que **trabajan apalancados con bancos** $\rightarrow$ Elegir **Modelo B** (por cupo de equity).
-2. **¿Queremos incentivar que un sponsor traiga varios proyectos pequeños de entrada?**  
-   * Si la respuesta es sí, el **Modelo B** es superior porque les permite consumir los \$500k del piloto en 2 o 3 deals rápidos.
-3. **¿Cuál es la recomendación del Lead B2B?**  
-   * **Recomendación:** El **Modelo B (Cupo de Equity)** es más sofisticado, tiene mayor retención (*land and expand*) y nos permite presentarnos como una plataforma que realmente entiende de finanzas inmobiliarias y apalancamiento bancario.
+- **v1.2.0 (2026-12-05):** Ratificación oficial del Modelo B (`status: "approved"`), cierre de votación interna y estandarización del fee plano `$4 USD/NFT` como B2B SaaS/Registry Fee facturado al Desarrollador.
+- **v1.1.0 (2026-09-25):** Comparativa inicial Modelo A vs. Modelo B para revisión del equipo.
 
 ---
 

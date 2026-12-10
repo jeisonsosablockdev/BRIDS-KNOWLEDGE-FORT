@@ -11,9 +11,9 @@ quality_threshold: 8.5
 hitl_1_approved_at: "2026-11-27T21:45:19.303Z"
 hitl_2_approved_at: "2026-11-27"
 status: approved
-version: "1.0"
+version: "1.2"
 created_at: 2026-11-27
-updated_at: 2026-11-27
+updated_at: 2026-12-05
 tags:
   - brids
   - sdd-approved
@@ -35,7 +35,13 @@ tags:
 
 ---
 
-## 1. Actores Clave y Estructura del Ecosistema
+## 1. Definición Rápida: ¿Qué es un HELOC?
+
+Un **HELOC** (*Home Equity Line of Credit*) es una línea de crédito rotativa con garantía hipotecaria sobre el patrimonio ya pagado (*equity*) de una vivienda en EE.UU. El propietario solo paga intereses sobre el monto dispuesto durante el período de retiro y amortiza el saldo posteriormente. En este ecosistema, **Figure** origina estos préstamos digitalmente y empaqueta sus flujos de intereses en deuda tokenizada (`$YLDS` / `PRIME`, ~8% anual) distribuida en **Solana**.
+
+---
+
+## 2. Actores Clave y Estructura del Ecosistema
 
 1. **Figure Technology Solutions (Originador Institucional):**
    * Marketplace de capital nativo en blockchain y prestamista no bancario cofundado por Mike Cagney, especializado en originación de préstamos sobre el valor de la vivienda (**HELOCs**) y crédito al consumo.
@@ -49,7 +55,7 @@ tags:
 
 ---
 
-## 2. Arquitectura de Tokens y Flujo Técnico (Pipeline HELOC → Solana)
+## 3. Arquitectura de Tokens y Flujo Técnico (Pipeline HELOC → Solana)
 
 El sistema opera mediante una arquitectura multicapa que separa la originación regulada del colateral de su liquidez en DeFi:
 
@@ -69,7 +75,7 @@ flowchart LR
 
 ---
 
-## 3. Evaluación Estratégica y de Riesgos (Due Diligence)
+## 4. Evaluación Estratégica y de Riesgos (Due Diligence)
 
 ### Fortalezas del Modelo HastraFi / Figure
 * **Cumplimiento Regulatorio en Origen (`$YLDS`):** Al utilizar un vehículo registrado ante la SEC como base del rendimiento, mitigan el riesgo de emisión no registrada en la capa de deuda.
@@ -83,7 +89,7 @@ flowchart LR
 
 ---
 
-## 4. Comparativa Directa: HastraFi / Figure vs. BRIDS.io
+## 5. Comparativa Directa: HastraFi / Figure vs. BRIDS.io
 
 | Dimensión | HastraFi / Figure (Solana) | BRIDS.io (Solana) |
 | :--- | :--- | :--- |
@@ -92,30 +98,33 @@ flowchart LR
 | **Retorno para el Inversor** | Yield de intereses de deuda (~8% histórico en PRIME). | Flujo de caja trimestral en USDC (**Fix & Hold**) + **apreciación/plusvalía del inmueble**. |
 | **Arquitectura Tecnológica** | Provenance + wrappers `wYLDS` / `PRIME` + DeFi Consortium (Kamino, Raydium). | **Solana nativo:** Metaplex Core (85% menos almacenamiento, `Freeze` & `Recovery` plugins) + **Squads Multi-Sig v4**. |
 | **Protección ante Pérdida de Llave** | Estándar autocustodial DeFi (pérdida de wallet = pérdida operativa de acceso si no hay custodia). | **Protocolo Institucional de Recuperación:** Revalidación biométrica vía **Stripe Identity** + cotejo con SPV + reemisión vía Metaplex Core. |
-| **Modelo de Negocio** | Spread financiero, originación de préstamos y tarifas de protocolo DeFi. | **SaaS Puro Asset-Light:** **$4 USD fijos/fracción** (ticket desde $200 USD) + Setup Fee ($1,000–$2,500+ USD) + Processing Fee, >80% margen bruto. |
+| **Modelo de Negocio** | Spread financiero, originación de préstamos y tarifas de protocolo DeFi. | **SaaS Puro Asset-Light (Model B):** Setup **$0 Piloto → $3,500–$12,500 USD** + **$4 USD fijos/NFT emitido** (B2B SaaS/Registry Fee, 0% fees porcentuales), >80% margen bruto. |
 | **Enfoque B2B** | Originación propia de Figure + distribución en protocolos DeFi. | **Plataforma abierta para Desarrolladores/Sponsors ("Stripe + Carta para RWA")** reduciendo tiempos de sindicación hasta 5x. |
 
 ---
 
-## 5. Implicaciones y Oportunidades para BRIDS.io
+## 6. Implicaciones y Oportunidades para BRIDS.io
 
 1. **Posicionamiento Complementario ("Equity vs. Deuda"):**
    * HastraFi/Figure validan que **existe apetito masivo en Solana por activos respaldados por bienes raíces en EE.UU.** y que el ecosistema DeFi (Phantom, Raydium, Kamino, ReflectMoney) ya está educado en flujos RWA.
    * BRIDS no debe competir en tasa de deuda de corto plazo; debe posicionarse como la **capa de propiedad real y plusvalía inmobiliaria** para el mismo inversor de Solana que ya confía en activos inmobiliarios estadounidenses, pero quiere ser dueño de la propiedad (vía SPV Delaware) y no solo acreedor de un HELOC.
 2. **Diferenciación en Protección al Inversor Retail ("Sofia" y "Alex"):**
    * Mientras los tokens DeFi de crédito asumen riesgo de smart contract compuesto y pérdida irreversible de llaves privadas, BRIDS ofrece **recuperación jurídica-biométrica** (Stripe Identity + Metaplex Core + SPV).
-3. **Oportunidad Futura de Integración (Fase 3 ATS & Colateralización):**
-   * En Fase 3 (ATS 24/7 en Solana), las participaciones inmobiliarias de BRIDS podrían interactuar con ecosistemas de liquidez como **ReflectMoney** o **Kamino** (para usuarios acreditados/permisionados), habilitando liquidez secundaria o préstamos contra equity inmobiliario tokenizado.
+3. **Disciplina de Fase 1 (Sin Especulación DeFi Prematura):**
+   * En Fase 1, BRIDS evita integraciones DeFi de margen/colateralización sobre participaciones privadas Reg D/S con lock-up y prioriza la ejecución core (checkout fiat/USDC, custodia por hitos Squads v4 y Freeze/Recovery). Cualquier interoperabilidad secundaria queda estrictamente supeditada a la licencia **ATS regulado en Fase 3**.
 
 ---
 
-## 6. Fuentes y Trazabilidad
+## 7. Fuentes y Trazabilidad
 * **Corpus Interno BRIDS (`narrative-intelligence/`):** Captura de `@SolanaHub_` sobre ReflectMoney, HastraFi y Figure ([https://x.com/SolanaHub_/status/2106111985855176741](https://x.com/SolanaHub_/status/2106111985855176741)) y contexto maestro `product-marketing-context.md` (v1.4.0).
 * **Fuentes Públicas Verificadas:** Figure Technology Solutions ([figure.com](https://www.figure.com)), Hastra Protocol ([hastra.io](https://hastra.io)), CoinGecko / KuCoin / RootData / SolanaFloor / RWA.xyz (reportes sobre `$YLDS`, `wYLDS`, `PRIME`, HELOCs y RWA Consortium en Solana) y documentación pública de Reflect Money (Solana Radar Hackathon, `USDC+`).
 
+---
 
 ## 🔄 Historial de Revisiones SDD (Changelog)
-- **v1.0 (2026-11-27):** Aprobado por el usuario e integrado en el vault tras 1 ciclos de optimización con nota de 9/9.0.
+- **v1.2 (2026-12-05):** Recorte de explicación pedagógica extensa de HELOC y especulación prematura de Fase 3 (Kamino/ReflectMoney); alineación al modelo canónico Model B (`$0` Piloto → `$3,500–$12,500` + `$4/NFT` fijo) y foco de Fase 1.
+- **v1.1 (2026-11-27):** Incorporar sección pedagógica sobre definición y funcionamiento de un HELOC para no expertos.
+- **v1.0 (2026-11-27):** Aprobado por el usuario e integrado en el vault tras 1 ciclo de optimización con nota de 9/9.0.
 
 ## 🔗 Trazabilidad
 - Artefacto de Especificación: [[00 Inbox/Specs/solana-hastrafi-figure-rwa-analysis.spec.md]]

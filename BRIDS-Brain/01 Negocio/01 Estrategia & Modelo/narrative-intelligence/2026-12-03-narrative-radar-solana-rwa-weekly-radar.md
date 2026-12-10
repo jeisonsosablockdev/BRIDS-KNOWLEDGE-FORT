@@ -1,10 +1,10 @@
 ---
-title: "Narrative & Rumor Intelligence Brief: 2026-10-22"
+title: "Narrative & Rumor Intelligence Brief: 2026-12-03"
 version: "1.0"
 status: "sdd-approved"
 workflow: "hitl-validated"
-created: "2026-10-22"
-updated: "2026-10-22"
+created: "2026-12-03"
+updated: "2026-12-03"
 author: "narrative-intelligence-analyst"
 reviewer: "founder-ghostwriter"
 domain: "01 Negocio"
@@ -19,7 +19,7 @@ tags:
   - "opencli-burner"
 ---
 
-# 📡 Narrative & Rumor Intelligence Brief: 2026-10-22
+# 📡 Narrative & Rumor Intelligence Brief: 2026-12-03
 
 > [!NOTE]
 > **Resumen Ejecutivo:** Informe periódico de inteligencia de mercado elaborado por `narrative-intelligence-analyst` para **BRIDS.io**. Aplica deconstrucción inductiva (bottom-up) contrastando las métricas cuantitativas publicitadas en **X/Twitter** frente a las discusiones fácticas en **Reddit** (`r/solana`).
@@ -82,10 +82,10 @@ tags:
 
 | # | Fuente / Título | URL Directa | Plataforma / Herramienta | Resumen / Hallazgo Extraído | Timestamp de Consulta |
 | :---: | :--- | :--- | :---: | :--- | :---: |
-| 1 | @tokens: HUGE Raydium crosses $6B in cumulative tokenized-stock volume on Solana | [@tokens: HUGE Raydium crosses $6B in cumulative tokenized-stock volume on Solana](https://x.com/tokens/status/2106143186427228426) | X / Twitter (OpenCLI Burner) | Volumen acumulado de acciones tokenizadas supera los $6B en Solana con $1.8B en septiembre. | 2026-10-22 12:09:57 |
-| 2 | @SolanaHub_: Last 24H On Solana - RWA & Tokenized Assets | [@SolanaHub_: Last 24H On Solana - RWA & Tokenized Assets](https://x.com/SolanaHub_/status/2106111985855176741) | X / Twitter (OpenCLI Burner) | ReflectMoney abre pre-depositos para activos respaldados por prestamos sobre el valor de la vivienda (home equity) con HastraFi y Figure. | 2026-10-22 12:09:57 |
-| 3 | Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana) | [Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana)](https://www.reddit.com/r/solana/comments/1wvwmpb/arrakis_report_who_actually_holds_tokenised/) | Reddit (r/solana) | r/solana por u/ansi09: Indexacion de 1.5M de direcciones RWA y discusion sobre la adopcion real de acciones y tesoreria. | 2026-10-22 12:09:57 |
-| 4 | Arrakis Research: Tokenized Equities on Solana Report | [Arrakis Research: Tokenized Equities on Solana Report](https://arrakis.finance/tokenized-equities) | Ecosistema Solana & Web | Reporte de investigación sobre más de 1.5M de direcciones en Solana y EVM para activos tokenizados y tesorería institucional. | 2026-10-22 12:09:57 |
+| 1 | @tokens: HUGE Raydium crosses $6B in cumulative tokenized-stock volume on Solana | [@tokens: HUGE Raydium crosses $6B in cumulative tokenized-stock volume on Solana](https://x.com/tokens/status/2106143186427228426) | X / Twitter (OpenCLI Burner) | Volumen acumulado de acciones tokenizadas supera los $6B en Solana con $1.8B en septiembre. | 2026-12-03 09:20:22 |
+| 2 | @SolanaHub_: Last 24H On Solana - RWA & Tokenized Assets | [@SolanaHub_: Last 24H On Solana - RWA & Tokenized Assets](https://x.com/SolanaHub_/status/2106111985855176741) | X / Twitter (OpenCLI Burner) | ReflectMoney abre pre-depositos para activos respaldados por prestamos sobre el valor de la vivienda (home equity) con HastraFi y Figure. | 2026-12-03 09:20:22 |
+| 3 | Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana) | [Arrakis Report - Who Actually Holds Tokenised Equities? (r/solana)](https://www.reddit.com/r/solana/comments/1wvwmpb/arrakis_report_who_actually_holds_tokenised/) | Reddit (r/solana) | r/solana por u/ansi09: Indexacion de 1.5M de direcciones RWA y discusion sobre la adopcion real de acciones y tesoreria. | 2026-12-03 09:20:22 |
+| 4 | Arrakis Research: Tokenized Equities on Solana Report | [Arrakis Research: Tokenized Equities on Solana Report](https://arrakis.finance/tokenized-equities) | Ecosistema Solana & Web | Reporte de investigación sobre más de 1.5M de direcciones en Solana y EVM para activos tokenizados y tesorería institucional. | 2026-12-03 09:20:22 |
 
 ### Metadatos de Auditoría Fáctica Multi-Canal
 * **Canales Auditados:** `X / Twitter (OpenCLI Burner)`, `Reddit (OpenCLI Burner)`, `Ecosistema Solana & Web`
@@ -95,12 +95,12 @@ tags:
 ---
 
 ## 6. 🗄️ Archivo de Datos Crudos Extraídos (Raw Data Archive)
-* **Dataset Crudo Persistente:** [2026-10-22-raw-intelligence-solana-rwa-weekly-radar.json](raw/2026-10-22-raw-intelligence-solana-rwa-weekly-radar.json)
-* **Ruta Canónica en Bóveda:** `01 Negocio/01 Estrategia & Modelo/narrative-intelligence/raw/2026-10-22-raw-intelligence-solana-rwa-weekly-radar.json`
+* **Dataset Crudo Persistente:** [2026-12-03-raw-intelligence-solana-rwa-weekly-radar.json](raw/2026-12-03-raw-intelligence-solana-rwa-weekly-radar.json)
+* **Ruta Canónica en Bóveda:** `01 Negocio/01 Estrategia & Modelo/narrative-intelligence/raw/2026-12-03-raw-intelligence-solana-rwa-weekly-radar.json`
 * **Total de Registros Crudos Capturados:** 4 ítems
 * **Garantía Anti-Juicios y Reproducibilidad:** Datos almacenados sin modificaciones editoriales con autoría, métricas y enlaces web directos.
 
 ---
 
 ## 🔄 Historial de Revisiones (Changelog)
-- **v1.0 (2026-10-22):** Creación automática del informe periódico de narrativa mediante `sync-narrative-intelligence.ts`, Agent-Reach y auditoría de procedencia con enlaces navegables.
+- **v1.0 (2026-12-03):** Creación automática del informe periódico de narrativa mediante `sync-narrative-intelligence.ts`, Agent-Reach y auditoría de procedencia con enlaces navegables.
